@@ -43,6 +43,13 @@ impl RgbaColor {
         ((self.r as u32) << 16) | ((self.g as u32) << 8) | (self.b as u32)
     }
 
+    pub fn to_u32_rgba(self) -> u32 {
+        ((self.r as u32) << 24)
+            | ((self.g as u32) << 16)
+            | ((self.b as u32) << 8)
+            | (self.a as u32)
+    }
+
     pub fn parse(raw: &str) -> Option<Self> {
         let s = raw.trim();
         if let Some(hex) = s.strip_prefix('#') {

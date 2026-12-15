@@ -18,19 +18,30 @@
     "TimeSeriesChart"
   ],
   "styles": [
-    "padding", "margin", "gap", "border", "border-radius", "corner-radius",
-    "color", "background", "font-family", "font-weight", "font-size", "line-height",
-    "text-align", "text-decoration", "white-space", "text-overflow",
-    "display", "flex-direction", "flex-grow", "flex-shrink", "flex-basis",
-    "align-items", "justify-content", "overflow", "width", "height",
-    "min-width", "min-height", "max-width", "max-height",
-    "opacity", "cursor", "box-shadow", "backdrop-blur", "z-index"
+    "display", "flex", "flex-direction", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
+    "align-items", "align-self", "align-content", "justify-content",
+    "gap", "row-gap", "column-gap",
+    "grid-template-columns", "grid-template-rows", "grid-column", "grid-row",
+    "position", "top", "right", "bottom", "left", "inset",
+    "aspect-ratio", "overflow", "overflow-x", "overflow-y",
+
+    "padding", "padding-top", "padding-right", "padding-bottom", "padding-left", "padding-x", "padding-y",
+    "margin", "margin-top", "margin-right", "margin-bottom", "margin-left", "margin-x", "margin-y",
+    "width", "height", "min-width", "min-height", "max-width", "max-height",
+    "border", "border-width", "border-color", "border-style",
+    "border-top", "border-right", "border-bottom", "border-left",
+    "border-top-width", "border-right-width", "border-bottom-width", "border-left-width",
+    "border-radius", "corner-radius",
+    "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius",
+
+    "color", "background", "background-color",
+    "font-family", "font-size", "font-weight", "font-style", "line-height",
+    "text-align", "text-decoration", "white-space", "text-overflow", "line-clamp",
+    "opacity", "box-shadow", "cursor", "visibility", "scrollbar-width"
   ],
   "events": [
     "click", "double-click", "right-click", "input", "change", "submit",
     "focus", "blur", "key", "keydown", "keyup", "hover", "wheel", "drag"
   ],
-  "normalizes": {
-    "corner-radius": "border-radius"
-  }
+  "normalizes": {}
 }
