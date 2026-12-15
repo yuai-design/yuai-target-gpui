@@ -8,7 +8,10 @@ pub use yuai_source_rust::{
 #[cfg(feature = "gpui")]
 pub mod gpui_render;
 
-/// Bundled `.port.json` manifest path for `yuai check --port-manifest`.
+/// Bundled `.port.yuai` direct-binding manifest source.
+pub const PORT_MANIFEST_YUAI: &str = include_str!("../gpui.port.yuai");
+
+/// Bundled `.port.json` manifest generated from `gpui.port.yuai` for `yuai check --port-manifest`.
 pub const PORT_MANIFEST_JSON: &str = include_str!("../gpui.port.json");
 
 /// Build the default GPUI desktop Target descriptor for a given color scheme and window width.
@@ -26,6 +29,7 @@ pub fn default_target(scheme: impl Into<String>, width: u32) -> Target {
             "native_tooltips".into(),
             "keybindings".into(),
         ],
+        packs: Vec::new(),
     }
 }
 
@@ -303,12 +307,36 @@ mod tests {
 
     #[test]
     fn gpui_port_manifest_parses_and_driver_resolves_theme_styles_and_events() {
-        let port = yuai::ports::port_def_from_json(PORT_MANIFEST_JSON)
-            .expect("gpui.port.json must parse as PortDef");
+        let loaded = yuai::ports::load_manifest_from_json(PORT_MANIFEST_JSON)
+            .expect("gpui.port.json must parse as LoadedManifest");
+        let port = loaded.ports.first().expect("gpui port present");
         assert_eq!(port.name, "gpui");
         assert_eq!(port.form, "desktop");
-        assert!(port.styles.contains("flex-direction"));
-        assert!(port.widgets.contains("VirtualList"));
+        assert_eq!(port.protocols, vec!["a11y", "tooltip", "focus", "shortcuts"]);
+        assert!(port.all_known_styles().contains("flex-direction"));
+        assert!(port.widgets.contains("div"));
+        assert!(port.widgets.contains("img"));
+        assert!(port.widgets.contains("uniform_list"));
+        assert!(port.widgets.contains("anchored"));
+        assert!(!port.widgets.contains("CommandPalette"));
+        let std_bundle = loaded.bundle.as_ref().expect("embedded std adapter bundle");
+        for name in [
+            "std::Box",
+            "std::Column",
+            "std::Row",
+            "std::Text",
+            "std::Heading",
+            "std::Button",
+            "std::Image",
+            "std::ScrollView",
+            "std::Dialog",
+        ] {
+            assert!(
+                std_bundle.components.iter().any(|c| c.name == name),
+                "missing std adapter {}",
+                name
+            );
+        }
 
         let src = r##"
 theme {
@@ -375,5 +403,76 @@ component Main {
         assert!(driver.trigger_shortcut("mod+k").is_some());
         let html = yuai::html::render_nodes_html(driver.host.rendered());
         assert!(html.contains("Count:10"), "{}", html);
+    }
+
+    #[test]
+    fn gpui_manifest_enforces_authentic_style_schemas_and_component_scopes() {
+        let loaded = yuai::ports::load_manifest_from_json(PORT_MANIFEST_JSON)
+            .expect("load gpui.port.json");
+
+        let valid_src = r##"
+component Main {
+  style box_ok {
+    display: grid;
+    padding: 1rem;
+    width: 50vw;
+    border-style: dashed;
+    opacity: 0.75;
+    overflow: scroll;
+  }
+  style img_ok {
+    object-fit: scale-down;
+    width: 120px;
+    height: 80px;
+  }
+  fun render {
+    <gpui::div::box_ok id="root" focusable={true}>
+      <gpui::img::img_ok src="logo.png" alt="Logo" />
+    </gpui::div>
+  }
+}
+"##;
+        let diags_ok = yuai::ports::check_source_with_ports(
+            valid_src,
+            &["gpui".into()],
+            &loaded.ports,
+        )
+        .expect("check valid GPUI app");
+        assert!(diags_ok.is_empty(), "expected 0 diags, got {:?}", diags_ok);
+
+        let invalid_src = r##"
+component Main {
+  style bad_div {
+    object-fit: cover;
+    border-style: dotted;
+    opacity: 1.5;
+    padding: 2em;
+    display: table;
+    overflow: auto;
+  }
+  fun render {
+    <gpui::div::bad_div>"Invalid"</gpui::div>
+  }
+}
+"##;
+        let diags_bad = yuai::ports::check_source_with_ports(
+            invalid_src,
+            &["gpui".into()],
+            &loaded.ports,
+        )
+        .expect("check invalid GPUI app");
+        assert!(
+            diags_bad.iter().any(|d| d.code == "E0105" && d.prop_name == "object-fit"),
+            "expected E0105 for object-fit on gpui::div, got {:?}",
+            diags_bad
+        );
+        for prop in ["border-style", "opacity", "padding", "display", "overflow"] {
+            assert!(
+                diags_bad.iter().any(|d| d.code == "E0106" && d.prop_name == prop),
+                "expected E0106 for '{}' on gpui::div, got {:?}",
+                prop,
+                diags_bad
+            );
+        }
     }
 }

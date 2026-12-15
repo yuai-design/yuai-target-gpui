@@ -1,0 +1,414 @@
+// GPUI (Zed GPU-accelerated Rust UI) direct-binding target manifest for Yuai.
+//
+// Exposes ONLY authentic `gpui` core elements, Taffy flexbox/grid + GPUI `Styled`
+// style schemas, GPUI interactive global props/events, and portable `module std`
+// adapters lowered exclusively to `gpui::*` core elements.
+
+port gpui {
+  form: desktop
+  capabilities: [hover, pointer, rich_layout, gpu, native_tooltips, keybindings]
+  protocols: [a11y, tooltip, focus, shortcuts]
+
+  // GPUI `InteractiveElement` / `StatefulInteractiveElement` global properties
+  global property id: String = null
+  global property tab-index: Int = null
+  global property focusable: Bool = false
+
+  // GPUI `InteractiveElement` / `StatefulInteractiveElement` global events
+  global event click()
+  global event mouse-down(x: Float, y: Float, button: String)
+  global event mouse-up(x: Float, y: Float, button: String)
+  global event mouse-move(x: Float, y: Float)
+  global event hover(hovered: Bool)
+  global event scroll-wheel(delta_x: Float, delta_y: Float)
+  global event key-down(key: String)
+  global event key-up(key: String)
+  global event focus()
+  global event blur()
+
+  // Authentic GPUI / Taffy style value types
+  style_type Length = dimension(px, rem, %, vw, vh)
+  style_type AbsoluteLength = dimension(px, rem)
+  style_type LineHeight = dimension(px, rem, %, unitless)
+  style_type BorderStyle = solid | dashed
+  style_type Display = flex | grid | block | none
+  style_type Overflow = visible | hidden | scroll
+  style_type Position = relative | absolute
+  style_type FlexDirection = row | row-reverse | column | column-reverse
+  style_type FlexWrap = nowrap | wrap | wrap-reverse
+  style_type AlignItems = flex-start | flex-end | center | baseline | stretch | start | end
+  style_type AlignContent = start | end | flex-start | flex-end | center | stretch | space-between | space-evenly | space-around
+  style_type JustifyContent = start | end | flex-start | flex-end | center | stretch | space-between | space-evenly | space-around
+  style_type FontWeight = thin | extra-light | light | normal | medium | semibold | bold | extra-bold | black | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900
+  style_type FontStyle = normal | italic | oblique
+  style_type TextAlign = left | center | right
+  style_type TextDecoration = none | underline | line-through
+  style_type WhiteSpace = normal | nowrap
+  style_type TextOverflow = clip | ellipsis
+  style_type Visibility = visible | hidden
+  style_type CursorStyle = default | pointer | text | grab | grabbing | not-allowed | ew-resize | ns-resize | nesw-resize | nwse-resize | col-resize | row-resize | crosshair | copy | move | none
+  style_type ObjectFit = fill | contain | cover | scale-down | none
+
+  // Taffy box model, sizing, spacing, positioning, and flex/grid item properties
+  style_group box_model {
+    width: Length;
+    height: Length;
+    min-width: Length;
+    min-height: Length;
+    max-width: Length;
+    max-height: Length;
+    aspect-ratio: number(0..);
+    padding: Length;
+    padding-top: Length;
+    padding-right: Length;
+    padding-bottom: Length;
+    padding-left: Length;
+    padding-x: Length;
+    padding-y: Length;
+    margin: Length;
+    margin-top: Length;
+    margin-right: Length;
+    margin-bottom: Length;
+    margin-left: Length;
+    margin-x: Length;
+    margin-y: Length;
+    position: Position;
+    top: Length;
+    right: Length;
+    bottom: Length;
+    left: Length;
+    inset: Length;
+    flex-grow: number(0..);
+    flex-shrink: number(0..);
+    flex-basis: Length;
+    align-self: AlignItems;
+    grid-column: any;
+    grid-row: any;
+  }
+
+  // Taffy flexbox/grid container & overflow properties
+  style_group layout {
+    display: Display;
+    flex: any;
+    flex-direction: FlexDirection;
+    flex-wrap: FlexWrap;
+    align-items: AlignItems;
+    align-content: AlignContent;
+    justify-content: JustifyContent;
+    gap: Length;
+    row-gap: Length;
+    column-gap: Length;
+    grid-template-columns: any;
+    grid-template-rows: any;
+    overflow: Overflow;
+    overflow-x: Overflow;
+    overflow-y: Overflow;
+    scrollbar-width: Length;
+  }
+
+  // GPUI quad painting: background, borders, corner radii, shadow, opacity, cursor, visibility
+  style_group visual {
+    background: color;
+    background-color: color;
+    border: any;
+    border-width: AbsoluteLength;
+    border-color: color;
+    border-style: BorderStyle;
+    border-top: any;
+    border-right: any;
+    border-bottom: any;
+    border-left: any;
+    border-top-width: AbsoluteLength;
+    border-right-width: AbsoluteLength;
+    border-bottom-width: AbsoluteLength;
+    border-left-width: AbsoluteLength;
+    border-radius: Length;
+    corner-radius: Length;
+    border-top-left-radius: Length;
+    border-top-right-radius: Length;
+    border-bottom-right-radius: Length;
+    border-bottom-left-radius: Length;
+    opacity: number(0..1);
+    box-shadow: any;
+    cursor: CursorStyle;
+    visibility: Visibility;
+  }
+
+  // GPUI text shaping & typography (`TextStyleRefinement`)
+  style_group typography {
+    color: color;
+    font-family: string;
+    font-size: AbsoluteLength;
+    font-weight: FontWeight;
+    font-style: FontStyle;
+    line-height: LineHeight;
+    text-align: TextAlign;
+    text-decoration: TextDecoration;
+    white-space: WhiteSpace;
+    text-overflow: TextOverflow;
+    line-clamp: number(1..);
+  }
+
+  // Authentic GPUI core elements (`gpui::*`)
+
+  provides component div {
+    doc: "Core GPUI flexbox/grid container element (`gpui::div`) implementing `Styled` and `InteractiveElement`."
+    styles: [box_model, layout, visual, typography]
+    property group: String = null
+    property scroll-handle: Option(Handle) = null
+    slot default
+  }
+
+  provides component img {
+    doc: "GPU-textured raster image element (`gpui::img`) supporting asset paths, files, and URIs."
+    styles: [box_model, visual]
+    style object-fit: ObjectFit;
+    property src: String
+    property alt: String = ""
+    property grayscale: Bool = false
+    property cache: Bool = true
+    event load(width: Int, height: Int)
+    event error(message: String)
+    slot loading
+    slot fallback
+  }
+
+  provides component svg {
+    doc: "GPU-rendered vector SVG graphic element (`gpui::svg`) from an asset or external path."
+    styles: [box_model, visual]
+    style color: color;
+    property path: String = ""
+    property external-path: String = ""
+    slot none
+  }
+
+  provides component canvas {
+    doc: "Direct GPU vector, path, and quad drawing surface (`gpui::canvas`) backed by a host paint Handle."
+    styles: [box_model, visual]
+    property surface: Handle
+    property clip: Bool = true
+    event resize(width: Float, height: Float)
+    slot none
+  }
+
+  provides component uniform_list {
+    doc: "GPUI fixed-extent virtualized list (`gpui::uniform_list`) for high-throughput GPU scrolling."
+    styles: [box_model, layout, visual]
+    property item-count: Int
+    property item-height: Float = 0.0
+    property overscan: Int = 5
+    property scroll-handle: Option(Handle) = null
+    property scroll-strategy: String = "nearest"
+    property sizing-behavior: String = "infer"
+    property anchor-bottom: Bool = false
+    event scroll(offset: Float, first_visible: Int, last_visible: Int)
+    slot default
+  }
+
+  provides component list {
+    doc: "GPUI variable-height virtualized list (`gpui::list`) backed by a `ListState`."
+    styles: [box_model, layout, visual]
+    property item-count: Int
+    property alignment: String = "top"
+    property overdraw: Float = 100.0
+    property list-state: Option(Handle) = null
+    property sizing-behavior: String = "infer"
+    event scroll(offset: Float)
+    slot default
+  }
+
+  provides component anchored {
+    doc: "GPUI floating overlay anchor container (`gpui::anchored`) with window-bounds clamping and corner snapping."
+    property anchor: String = "top-left"
+    property position-x: Float = 0.0
+    property position-y: Float = 0.0
+    property offset-x: Float = 0.0
+    property offset-y: Float = 0.0
+    property fit-mode: String = "switch-anchor"
+    property snap-to-window: Bool = true
+    property snap-margin: Float = 0.0
+    slot default
+  }
+
+  provides component deferred {
+    doc: "GPUI deferred-paint wrapper (`gpui::deferred`) elevating children to a higher z-order paint priority pass."
+    property priority: Int = 0
+    slot default
+  }
+
+  provides component surface {
+    doc: "GPUI hardware-backed pixel/video surface element (`gpui::surface`) displaying a native GPU texture Handle."
+    styles: [box_model, visual]
+    property source: Handle
+    slot none
+  }
+
+  provides component text {
+    doc: "GPUI GPU-shaped plain text element (`SharedString` / text layout run)."
+    styles: [box_model, typography]
+    style opacity: number(0..1);
+    style visibility: Visibility;
+    property content: String = ""
+    slot default
+  }
+
+  provides component styled_text {
+    doc: "GPUI rich inline text element (`gpui::StyledText`) supporting per-range highlight styling."
+    styles: [box_model, typography]
+    style opacity: number(0..1);
+    style visibility: Visibility;
+    property content: String = ""
+    property highlights: List(Any) = []
+    slot default
+  }
+
+  provides component empty {
+    doc: "GPUI zero-size no-op placeholder element (`gpui::empty`)."
+    slot none
+  }
+}
+
+module std {
+  component Box {
+    style root {
+      display: flex;
+      flex-direction: column;
+    }
+
+    fun render {
+      <gpui::div::root>
+        <slot />
+      </gpui::div>
+    }
+  }
+
+  component Column {
+    style root {
+      display: flex;
+      flex-direction: column;
+    }
+
+    fun render {
+      <gpui::div::root>
+        <slot />
+      </gpui::div>
+    }
+  }
+
+  component Row {
+    style root {
+      display: flex;
+      flex-direction: row;
+    }
+
+    fun render {
+      <gpui::div::root>
+        <slot />
+      </gpui::div>
+    }
+  }
+
+  component Text {
+    property content: String = ""
+
+    fun render {
+      <gpui::text content={content}>
+        <slot />
+      </gpui::text>
+    }
+  }
+
+  component Heading {
+    property level: Int = 1
+
+    style root {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    fun render {
+      <gpui::text::root yuai:role="heading">
+        <slot />
+      </gpui::text>
+    }
+  }
+
+  component Button {
+    property disabled: Bool = false
+    event click()
+
+    style root {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      padding-x: 12px;
+      padding-y: 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    fun render {
+      <gpui::div::root focusable={true} yuai:role="button" yuai:disabled={disabled} onClick={emit click()}>
+        <slot />
+      </gpui::div>
+    }
+  }
+
+  component Image {
+    property src: String
+    property alt: String = ""
+
+    fun render {
+      <gpui::img src={src} alt={alt} />
+    }
+  }
+
+  component ScrollView {
+    style root {
+      display: flex;
+      flex-direction: column;
+      overflow-y: scroll;
+    }
+
+    fun render {
+      <gpui::div::root>
+        <slot />
+      </gpui::div>
+    }
+  }
+
+  component Dialog {
+    property open: Bool = false
+    property title: String = ""
+    event close()
+
+    style surface {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      border-radius: 8px;
+      border-width: 1px;
+      border-style: solid;
+    }
+
+    style header {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    fun render {
+      {if open {
+        <gpui::anchored anchor="top-left" snap-to-window={true}>
+          <gpui::div::surface yuai:role="dialog" yuai:label={title} yuai:focus-trap={true}>
+            {if title != "" {
+              <gpui::text::header>{title}</gpui::text>
+            }}
+            <slot />
+          </gpui::div>
+        </gpui::anchored>
+      }}
+    }
+  }
+}

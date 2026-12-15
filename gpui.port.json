@@ -1,928 +1,5040 @@
 {
-  "name": "gpui",
-  "form": "desktop",
-  "capabilities": ["hover", "pointer", "rich_layout", "gpu", "native_tooltips", "keybindings"],
-  "primitives": [
-    "Box", "Column", "Row", "Spacer", "Heading", "Text", "Span", "Code",
-    "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
-    "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
-  ],
+  "version": 11,
+  "entry": "std::Box",
+  "targets": [],
+  "requires": {
+    "tags": [
+      "gpui::anchored",
+      "gpui::div",
+      "gpui::img",
+      "gpui::text"
+    ],
+    "styles": [
+      "align-items",
+      "border-radius",
+      "border-style",
+      "border-width",
+      "cursor",
+      "display",
+      "flex-direction",
+      "font-size",
+      "font-weight",
+      "justify-content",
+      "margin-bottom",
+      "overflow-y",
+      "padding",
+      "padding-x",
+      "padding-y"
+    ],
+    "events": [
+      "click"
+    ]
+  },
+  "schemas": [],
+  "enums": [],
+  "themes": [],
+  "styles": [],
+  "stores": [],
+  "functions": [],
   "widgets": [
-    "VirtualList",
-    "UniformList",
-    "Canvas",
-    "Img",
-    "Svg",
-    "Deferred",
-    "Anchored",
-    "Surface",
-    "Scrollbar",
-    "TitleBar",
-    "StatusBar",
-    "Dock",
-    "SplitPane",
-    "TabBar",
-    "Tab",
-    "Breadcrumb",
-    "TreeView",
-    "Accordion",
-    "Drawer",
-    "Popover",
-    "Tooltip",
-    "ContextMenu",
-    "DropdownMenu",
-    "Modal",
-    "CommandPalette",
-    "Toast",
-    "NotificationBanner",
-    "CodeEditor",
-    "TextArea",
-    "SearchInput",
-    "Slider",
-    "NumberInput",
-    "ColorPicker",
-    "DatePicker",
-    "TagInput",
-    "KeybindingHint",
-    "SegmentedControl",
-    "RadioGroup",
-    "DataTable",
-    "Badge",
-    "Avatar",
-    "Icon",
-    "Divider",
-    "ProgressBar",
-    "Spinner",
-    "TimeSeriesChart",
-    "Sparkline",
-    "DiffView",
-    "MarkdownView",
-    "TerminalView"
-  ],
-  "components": [
     {
-      "name": "UniformList",
-      "doc": "GPUI fixed-extent virtualized list (`uniform_list`) for high-throughput GPU scrolling.",
+      "name": "gpui::div",
       "properties": [
-        { "name": "itemCount", "ty": "Int", "required": true },
-        { "name": "itemHeight", "ty": "Float", "required": true },
-        { "name": "direction", "ty": "String", "default": "vertical" },
-        { "name": "overscan", "ty": "Int", "default": 5 },
-        { "name": "scrollToIndex", "ty": "Int", "default": -1 },
-        { "name": "scrollStrategy", "ty": "String", "default": "nearest" },
-        { "name": "scrollHandle", "ty": "Option(Handle)", "default": null }
+        {
+          "name": "group",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "scroll-handle",
+          "ty": "Option(Handle)",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": true,
+        "named": []
+      },
+      "doc": "Core GPUI flexbox/grid container element (`gpui::div`) implementing `Styled` and `InteractiveElement`.",
+      "style_groups": [
+        "box_model",
+        "layout",
+        "visual",
+        "typography"
+      ],
+      "allowed_styles": {
+        "align-content": "AlignContent",
+        "align-items": "AlignItems",
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "background": "color",
+        "background-color": "color",
+        "border": "any",
+        "border-bottom": "any",
+        "border-bottom-left-radius": "Length",
+        "border-bottom-right-radius": "Length",
+        "border-bottom-width": "AbsoluteLength",
+        "border-color": "color",
+        "border-left": "any",
+        "border-left-width": "AbsoluteLength",
+        "border-radius": "Length",
+        "border-right": "any",
+        "border-right-width": "AbsoluteLength",
+        "border-style": "BorderStyle",
+        "border-top": "any",
+        "border-top-left-radius": "Length",
+        "border-top-right-radius": "Length",
+        "border-top-width": "AbsoluteLength",
+        "border-width": "AbsoluteLength",
+        "bottom": "Length",
+        "box-shadow": "any",
+        "color": "color",
+        "column-gap": "Length",
+        "corner-radius": "Length",
+        "cursor": "CursorStyle",
+        "display": "Display",
+        "flex": "any",
+        "flex-basis": "Length",
+        "flex-direction": "FlexDirection",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-wrap": "FlexWrap",
+        "font-family": "string",
+        "font-size": "AbsoluteLength",
+        "font-style": "FontStyle",
+        "font-weight": "FontWeight",
+        "gap": "Length",
+        "grid-column": "any",
+        "grid-row": "any",
+        "grid-template-columns": "any",
+        "grid-template-rows": "any",
+        "height": "Length",
+        "inset": "Length",
+        "justify-content": "JustifyContent",
+        "left": "Length",
+        "line-clamp": {
+          "kind": "number",
+          "min": 1.0
+        },
+        "line-height": "LineHeight",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "overflow": "Overflow",
+        "overflow-x": "Overflow",
+        "overflow-y": "Overflow",
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "row-gap": "Length",
+        "scrollbar-width": "Length",
+        "text-align": "TextAlign",
+        "text-decoration": "TextDecoration",
+        "text-overflow": "TextOverflow",
+        "top": "Length",
+        "visibility": "Visibility",
+        "white-space": "WhiteSpace",
+        "width": "Length"
+      }
+    },
+    {
+      "name": "gpui::img",
+      "properties": [
+        {
+          "name": "src",
+          "ty": "String",
+          "default": null
+        },
+        {
+          "name": "alt",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "grayscale",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "cache",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "load",
+          "params": [
+            {
+              "name": "width",
+              "ty": "Int",
+              "default": null
+            },
+            {
+              "name": "height",
+              "ty": "Int",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "error",
+          "params": [
+            {
+              "name": "message",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": false,
+        "named": [
+          "loading",
+          "fallback"
+        ]
+      },
+      "doc": "GPU-textured raster image element (`gpui::img`) supporting asset paths, files, and URIs.",
+      "style_groups": [
+        "box_model",
+        "visual"
+      ],
+      "allowed_styles": {
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "background": "color",
+        "background-color": "color",
+        "border": "any",
+        "border-bottom": "any",
+        "border-bottom-left-radius": "Length",
+        "border-bottom-right-radius": "Length",
+        "border-bottom-width": "AbsoluteLength",
+        "border-color": "color",
+        "border-left": "any",
+        "border-left-width": "AbsoluteLength",
+        "border-radius": "Length",
+        "border-right": "any",
+        "border-right-width": "AbsoluteLength",
+        "border-style": "BorderStyle",
+        "border-top": "any",
+        "border-top-left-radius": "Length",
+        "border-top-right-radius": "Length",
+        "border-top-width": "AbsoluteLength",
+        "border-width": "AbsoluteLength",
+        "bottom": "Length",
+        "box-shadow": "any",
+        "corner-radius": "Length",
+        "cursor": "CursorStyle",
+        "flex-basis": "Length",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "grid-column": "any",
+        "grid-row": "any",
+        "height": "Length",
+        "inset": "Length",
+        "left": "Length",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "object-fit": "ObjectFit",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "top": "Length",
+        "visibility": "Visibility",
+        "width": "Length"
+      }
+    },
+    {
+      "name": "gpui::svg",
+      "properties": [
+        {
+          "name": "path",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "external-path",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": false,
+        "named": []
+      },
+      "doc": "GPU-rendered vector SVG graphic element (`gpui::svg`) from an asset or external path.",
+      "style_groups": [
+        "box_model",
+        "visual"
+      ],
+      "allowed_styles": {
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "background": "color",
+        "background-color": "color",
+        "border": "any",
+        "border-bottom": "any",
+        "border-bottom-left-radius": "Length",
+        "border-bottom-right-radius": "Length",
+        "border-bottom-width": "AbsoluteLength",
+        "border-color": "color",
+        "border-left": "any",
+        "border-left-width": "AbsoluteLength",
+        "border-radius": "Length",
+        "border-right": "any",
+        "border-right-width": "AbsoluteLength",
+        "border-style": "BorderStyle",
+        "border-top": "any",
+        "border-top-left-radius": "Length",
+        "border-top-right-radius": "Length",
+        "border-top-width": "AbsoluteLength",
+        "border-width": "AbsoluteLength",
+        "bottom": "Length",
+        "box-shadow": "any",
+        "color": "color",
+        "corner-radius": "Length",
+        "cursor": "CursorStyle",
+        "flex-basis": "Length",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "grid-column": "any",
+        "grid-row": "any",
+        "height": "Length",
+        "inset": "Length",
+        "left": "Length",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "top": "Length",
+        "visibility": "Visibility",
+        "width": "Length"
+      }
+    },
+    {
+      "name": "gpui::canvas",
+      "properties": [
+        {
+          "name": "surface",
+          "ty": "Handle",
+          "default": null
+        },
+        {
+          "name": "clip",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "resize",
+          "params": [
+            {
+              "name": "width",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "height",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": false,
+        "named": []
+      },
+      "doc": "Direct GPU vector, path, and quad drawing surface (`gpui::canvas`) backed by a host paint Handle.",
+      "style_groups": [
+        "box_model",
+        "visual"
+      ],
+      "allowed_styles": {
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "background": "color",
+        "background-color": "color",
+        "border": "any",
+        "border-bottom": "any",
+        "border-bottom-left-radius": "Length",
+        "border-bottom-right-radius": "Length",
+        "border-bottom-width": "AbsoluteLength",
+        "border-color": "color",
+        "border-left": "any",
+        "border-left-width": "AbsoluteLength",
+        "border-radius": "Length",
+        "border-right": "any",
+        "border-right-width": "AbsoluteLength",
+        "border-style": "BorderStyle",
+        "border-top": "any",
+        "border-top-left-radius": "Length",
+        "border-top-right-radius": "Length",
+        "border-top-width": "AbsoluteLength",
+        "border-width": "AbsoluteLength",
+        "bottom": "Length",
+        "box-shadow": "any",
+        "corner-radius": "Length",
+        "cursor": "CursorStyle",
+        "flex-basis": "Length",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "grid-column": "any",
+        "grid-row": "any",
+        "height": "Length",
+        "inset": "Length",
+        "left": "Length",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "top": "Length",
+        "visibility": "Visibility",
+        "width": "Length"
+      }
+    },
+    {
+      "name": "gpui::uniform_list",
+      "properties": [
+        {
+          "name": "item-count",
+          "ty": "Int",
+          "default": null
+        },
+        {
+          "name": "item-height",
+          "ty": "Float",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Float": 0.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "overscan",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Int": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "scroll-handle",
+          "ty": "Option(Handle)",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "scroll-strategy",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "nearest"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "sizing-behavior",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "infer"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "anchor-bottom",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
       ],
       "events": [
         {
           "name": "scroll",
           "params": [
-            { "name": "offset", "ty": "Float" },
-            { "name": "firstVisibleIndex", "ty": "Int" },
-            { "name": "lastVisibleIndex", "ty": "Int" }
+            {
+              "name": "offset",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "first_visible",
+              "ty": "Int",
+              "default": null
+            },
+            {
+              "name": "last_visible",
+              "ty": "Int",
+              "default": null
+            }
           ]
         },
-        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] }
-      ],
-      "slots": { "default": true, "named": ["empty"] }
-    },
-    {
-      "name": "Canvas",
-      "doc": "Direct GPUI vector/quad drawing surface backed by a host Handle.",
-      "properties": [
-        { "name": "surface", "ty": "Handle", "required": true },
-        { "name": "clip", "ty": "Bool", "default": true },
-        { "name": "hitTest", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "pointerMove", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] },
-        { "name": "pointerDown", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] },
-        { "name": "pointerUp", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] },
-        { "name": "wheel", "params": [{ "name": "deltaX", "ty": "Float" }, { "name": "deltaY", "ty": "Float" }] },
-        { "name": "resize", "params": [{ "name": "width", "ty": "Float" }, { "name": "height", "ty": "Float" }] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "Img",
-      "doc": "GPU-textured raster image element (`gpui::img`) supporting asset paths, files, and URIs.",
-      "properties": [
-        { "name": "src", "ty": "String", "required": true },
-        { "name": "alt", "ty": "String", "default": "" },
-        { "name": "objectFit", "ty": "String", "default": "contain" },
-        { "name": "grayscale", "ty": "Bool", "default": false },
-        { "name": "cache", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "load", "params": [{ "name": "width", "ty": "Int" }, { "name": "height", "ty": "Int" }] },
-        { "name": "error", "params": [{ "name": "message", "ty": "String" }] }
-      ],
-      "slots": { "default": false, "named": ["loading", "fallback"] }
-    },
-    {
-      "name": "Svg",
-      "doc": "GPU-rendered vector SVG graphic (`gpui::svg`) from an asset path or inline markup.",
-      "properties": [
-        { "name": "path", "ty": "String", "default": "" },
-        { "name": "source", "ty": "String", "default": "" },
-        { "name": "size", "ty": "Float", "default": 16.0 },
-        { "name": "color", "ty": "String", "default": "currentColor" },
-        { "name": "preserveAspectRatio", "ty": "Bool", "default": true }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "Deferred",
-      "doc": "GPUI deferred-paint wrapper (`gpui::deferred`) that elevates children to a higher z-order priority pass.",
-      "properties": [
-        { "name": "priority", "ty": "Int", "default": 0 }
-      ],
-      "events": [],
-      "slots": { "default": true, "named": [] }
-    },
-    {
-      "name": "Anchored",
-      "doc": "GPUI floating anchor container (`gpui::anchored`) with automatic window-bounds clamping and corner snapping.",
-      "properties": [
-        { "name": "anchor", "ty": "String", "default": "top-left" },
-        { "name": "positionX", "ty": "Float", "default": 0.0 },
-        { "name": "positionY", "ty": "Float", "default": 0.0 },
-        { "name": "offsetX", "ty": "Float", "default": 0.0 },
-        { "name": "offsetY", "ty": "Float", "default": 0.0 },
-        { "name": "fitMode", "ty": "String", "default": "switch-anchor" },
-        { "name": "snapToWindow", "ty": "Bool", "default": true }
-      ],
-      "events": [],
-      "slots": { "default": true, "named": [] }
-    },
-    {
-      "name": "Surface",
-      "doc": "GPU-composited container surface supporting elevation tiers, translucent vibrancy, and backdrop blur.",
-      "properties": [
-        { "name": "elevation", "ty": "String", "default": "base" },
-        { "name": "material", "ty": "String", "default": "solid" },
-        { "name": "blurRadius", "ty": "Float", "default": 0.0 },
-        { "name": "bordered", "ty": "Bool", "default": false }
-      ],
-      "events": [],
-      "slots": { "default": true, "named": [] }
-    },
-    {
-      "name": "Scrollbar",
-      "doc": "GPU-rendered overlay or persistent scrollbar bound to a scrollable viewport or scroll handle.",
-      "properties": [
-        { "name": "axis", "ty": "String", "default": "vertical" },
-        { "name": "scrollHandle", "ty": "Option(Handle)", "default": null },
-        { "name": "offset", "ty": "Float", "default": 0.0 },
-        { "name": "contentSize", "ty": "Float", "default": 0.0 },
-        { "name": "viewportSize", "ty": "Float", "default": 0.0 },
-        { "name": "minThumbSize", "ty": "Float", "default": 24.0 },
-        { "name": "autoHide", "ty": "Bool", "default": true },
-        { "name": "interactive", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "scroll", "params": [{ "name": "offset", "ty": "Float" }] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "TitleBar",
-      "doc": "Client-side decorated GPUI window title bar with drag region and platform window controls.",
-      "properties": [
-        { "name": "title", "ty": "String", "default": "" },
-        { "name": "subtitle", "ty": "String", "default": "" },
-        { "name": "height", "ty": "Float", "default": 34.0 },
-        { "name": "showWindowControls", "ty": "Bool", "default": true },
-        { "name": "draggable", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "doubleClick", "params": [] },
-        { "name": "minimize", "params": [] },
-        { "name": "maximize", "params": [] },
-        { "name": "close", "params": [] }
-      ],
-      "slots": { "default": false, "named": ["leading", "center", "trailing"] }
-    },
-    {
-      "name": "StatusBar",
-      "doc": "Bottom workspace status strip for diagnostics, branch indicators, cursor telemetry, and background tasks.",
-      "properties": [
-        { "name": "height", "ty": "Float", "default": 26.0 },
-        { "name": "bordered", "ty": "Bool", "default": true }
-      ],
-      "events": [],
-      "slots": { "default": true, "named": ["leading", "center", "trailing"] }
-    },
-    {
-      "name": "Dock",
-      "doc": "Collapsible, resizable workspace edge dock panel (left, right, or bottom).",
-      "properties": [
-        { "name": "position", "ty": "String", "default": "left" },
-        { "name": "open", "ty": "Bool", "default": true },
-        { "name": "size", "ty": "Float", "default": 260.0 },
-        { "name": "minSize", "ty": "Float", "default": 160.0 },
-        { "name": "maxSize", "ty": "Float", "default": 640.0 },
-        { "name": "resizable", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "toggle", "params": [{ "name": "open", "ty": "Bool" }] },
-        { "name": "resize", "params": [{ "name": "size", "ty": "Float" }] }
-      ],
-      "slots": { "default": true, "named": ["header", "toolbar"] }
-    },
-    {
-      "name": "SplitPane",
-      "doc": "Resizable two-pane GPU-accelerated split container.",
-      "properties": [
-        { "name": "axis", "ty": "String", "default": "horizontal" },
-        { "name": "ratio", "ty": "Float", "default": 0.5 },
-        { "name": "minFirst", "ty": "Float", "default": 0.1 },
-        { "name": "minSecond", "ty": "Float", "default": 0.1 },
-        { "name": "dividerSize", "ty": "Float", "default": 4.0 },
-        { "name": "resizable", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "resize", "params": [{ "name": "ratio", "ty": "Float" }] }
-      ],
-      "slots": { "default": false, "named": ["first", "second"] }
-    },
-    {
-      "name": "TabBar",
-      "doc": "GPU-rendered desktop tab bar supporting reordering, closing, and leading/trailing actions.",
-      "properties": [
-        { "name": "activeIndex", "ty": "Int", "default": 0 },
-        { "name": "reorderable", "ty": "Bool", "default": true },
-        { "name": "scrollable", "ty": "Bool", "default": true },
-        { "name": "showCloseButtons", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] },
-        { "name": "close", "params": [{ "name": "index", "ty": "Int" }] },
-        { "name": "reorder", "params": [{ "name": "fromIndex", "ty": "Int" }, { "name": "toIndex", "ty": "Int" }] },
-        { "name": "add", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["leading", "trailing"] }
-    },
-    {
-      "name": "Tab",
-      "doc": "Individual tab item rendered inside a GPUI TabBar with icon, dirty state, pinning, and close affordance.",
-      "properties": [
-        { "name": "label", "ty": "String", "required": true },
-        { "name": "icon", "ty": "String", "default": "" },
-        { "name": "active", "ty": "Bool", "default": false },
-        { "name": "closable", "ty": "Bool", "default": true },
-        { "name": "pinned", "ty": "Bool", "default": false },
-        { "name": "dirty", "ty": "Bool", "default": false },
-        { "name": "disabled", "ty": "Bool", "default": false },
-        { "name": "tooltip", "ty": "String", "default": "" }
-      ],
-      "events": [
-        { "name": "select", "params": [] },
-        { "name": "close", "params": [] },
-        { "name": "pin", "params": [{ "name": "pinned", "ty": "Bool" }] }
-      ],
-      "slots": { "default": true, "named": ["leading", "trailing"] }
-    },
-    {
-      "name": "Breadcrumb",
-      "doc": "Hierarchical file-path or symbol navigation trail with clickable segments.",
-      "properties": [
-        { "name": "items", "ty": "List(String)", "default": [] },
-        { "name": "separator", "ty": "String", "default": "/" },
-        { "name": "maxItems", "ty": "Int", "default": 0 }
-      ],
-      "events": [
-        { "name": "select", "params": [{ "name": "index", "ty": "Int" }, { "name": "value", "ty": "String" }] }
-      ],
-      "slots": { "default": true, "named": ["separator"] }
-    },
-    {
-      "name": "TreeView",
-      "doc": "Expandable hierarchical tree view for file explorers, symbol outlines, and workspace inspectors.",
-      "properties": [
-        { "name": "selectedId", "ty": "String", "default": "" },
-        { "name": "expandedIds", "ty": "List(String)", "default": [] },
-        { "name": "multiSelect", "ty": "Bool", "default": false },
-        { "name": "indent", "ty": "Float", "default": 16.0 },
-        { "name": "showGuides", "ty": "Bool", "default": true },
-        { "name": "draggable", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "select", "params": [{ "name": "id", "ty": "String" }] },
-        { "name": "toggle", "params": [{ "name": "id", "ty": "String" }, { "name": "expanded", "ty": "Bool" }] },
-        { "name": "activate", "params": [{ "name": "id", "ty": "String" }] },
         {
-          "name": "drop",
-          "params": [
-            { "name": "sourceId", "ty": "String" },
-            { "name": "targetId", "ty": "String" },
-            { "name": "position", "ty": "String" }
-          ]
-        }
-      ],
-      "slots": { "default": true, "named": ["empty"] }
-    },
-    {
-      "name": "Accordion",
-      "doc": "Stacked collapsible disclosure sections for sidebars, inspectors, and settings panes.",
-      "properties": [
-        { "name": "expandedIds", "ty": "List(String)", "default": [] },
-        { "name": "multiple", "ty": "Bool", "default": false },
-        { "name": "collapsible", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "change", "params": [{ "name": "expandedIds", "ty": "List(String)" }] }
-      ],
-      "slots": { "default": true, "named": [] }
-    },
-    {
-      "name": "Drawer",
-      "doc": "Slide-over edge drawer panel for secondary inspectors, details, or settings.",
-      "properties": [
-        { "name": "open", "ty": "Bool", "default": false },
-        { "name": "side", "ty": "String", "default": "right" },
-        { "name": "size", "ty": "Float", "default": 360.0 },
-        { "name": "modal", "ty": "Bool", "default": true },
-        { "name": "closeOnOutsideClick", "ty": "Bool", "default": true },
-        { "name": "closeOnEscape", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] },
-        { "name": "close", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["header", "footer"] }
-    },
-    {
-      "name": "Popover",
-      "doc": "Floating GPU-rendered popover anchored to a trigger element with automatic placement flipping.",
-      "properties": [
-        { "name": "open", "ty": "Bool", "default": false },
-        { "name": "placement", "ty": "String", "default": "bottom" },
-        { "name": "offset", "ty": "Float", "default": 6.0 },
-        { "name": "closeOnOutsideClick", "ty": "Bool", "default": true },
-        { "name": "closeOnEscape", "ty": "Bool", "default": true },
-        { "name": "showArrow", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] },
-        { "name": "close", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["trigger"] }
-    },
-    {
-      "name": "Tooltip",
-      "doc": "GPU-rendered hover tooltip with optional desktop keybinding hint.",
-      "properties": [
-        { "name": "content", "ty": "String", "default": "" },
-        { "name": "keybinding", "ty": "String", "default": "" },
-        { "name": "placement", "ty": "String", "default": "top" },
-        { "name": "delayMs", "ty": "Int", "default": 400 },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [],
-      "slots": { "default": true, "named": ["content"] }
-    },
-    {
-      "name": "ContextMenu",
-      "doc": "Right-click contextual popup menu with keyboard navigation and submenus.",
-      "properties": [
-        { "name": "open", "ty": "Bool", "default": false },
-        { "name": "x", "ty": "Float", "default": 0.0 },
-        { "name": "y", "ty": "Float", "default": 0.0 },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "select", "params": [{ "name": "id", "ty": "String" }] },
-        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] },
-        { "name": "close", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["menu"] }
-    },
-    {
-      "name": "DropdownMenu",
-      "doc": "Trigger-anchored dropdown action menu with keyboard navigation and shortcuts.",
-      "properties": [
-        { "name": "open", "ty": "Bool", "default": false },
-        { "name": "placement", "ty": "String", "default": "bottom-start" },
-        { "name": "offset", "ty": "Float", "default": 4.0 },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "select", "params": [{ "name": "id", "ty": "String" }] },
-        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] },
-        { "name": "close", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["trigger"] }
-    },
-    {
-      "name": "Modal",
-      "doc": "Centered desktop modal dialog overlay with focus trapping and backdrop dismissal.",
-      "properties": [
-        { "name": "open", "ty": "Bool", "default": false },
-        { "name": "title", "ty": "String", "default": "" },
-        { "name": "description", "ty": "String", "default": "" },
-        { "name": "size", "ty": "String", "default": "md" },
-        { "name": "dismissible", "ty": "Bool", "default": true },
-        { "name": "closeOnBackdrop", "ty": "Bool", "default": true },
-        { "name": "closeOnEscape", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "close", "params": [] },
-        { "name": "confirm", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["header", "footer"] }
-    },
-    {
-      "name": "CommandPalette",
-      "doc": "Fuzzy-searchable floating keyboard command palette.",
-      "properties": [
-        { "name": "open", "ty": "Bool", "default": false },
-        { "name": "query", "ty": "String", "default": "" },
-        { "name": "placeholder", "ty": "String", "default": "Type a command..." },
-        { "name": "selectedIndex", "ty": "Int", "default": 0 },
-        { "name": "emptyMessage", "ty": "String", "default": "No matching commands" }
-      ],
-      "events": [
-        { "name": "queryChange", "params": [{ "name": "query", "ty": "String" }] },
-        { "name": "select", "params": [{ "name": "id", "ty": "String" }, { "name": "index", "ty": "Int" }] },
-        { "name": "dismiss", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["header", "empty", "footer"] }
-    },
-    {
-      "name": "Toast",
-      "doc": "Transient floating notification toast with severity styling, auto-dismiss, and optional action.",
-      "properties": [
-        { "name": "open", "ty": "Bool", "default": true },
-        { "name": "title", "ty": "String", "default": "" },
-        { "name": "message", "ty": "String", "required": true },
-        { "name": "variant", "ty": "String", "default": "info" },
-        { "name": "durationMs", "ty": "Int", "default": 4000 },
-        { "name": "dismissible", "ty": "Bool", "default": true },
-        { "name": "actionLabel", "ty": "String", "default": "" }
-      ],
-      "events": [
-        { "name": "dismiss", "params": [] },
-        { "name": "action", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["icon", "action"] }
-    },
-    {
-      "name": "NotificationBanner",
-      "doc": "Inline full-width status, warning, or error banner for workspace-level notices.",
-      "properties": [
-        { "name": "title", "ty": "String", "default": "" },
-        { "name": "message", "ty": "String", "required": true },
-        { "name": "variant", "ty": "String", "default": "info" },
-        { "name": "dismissible", "ty": "Bool", "default": true },
-        { "name": "actionLabel", "ty": "String", "default": "" }
-      ],
-      "events": [
-        { "name": "dismiss", "params": [] },
-        { "name": "action", "params": [] }
-      ],
-      "slots": { "default": true, "named": ["icon", "action"] }
-    },
-    {
-      "name": "CodeEditor",
-      "doc": "GPU-accelerated syntax-highlighted code editor with multi-cursor editing, gutter, and optional host buffer Handle.",
-      "properties": [
-        { "name": "value", "ty": "String", "default": "" },
-        { "name": "language", "ty": "String", "default": "plain" },
-        { "name": "theme", "ty": "String", "default": "default" },
-        { "name": "readOnly", "ty": "Bool", "default": false },
-        { "name": "lineNumbers", "ty": "Bool", "default": true },
-        { "name": "wordWrap", "ty": "Bool", "default": false },
-        { "name": "tabSize", "ty": "Int", "default": 4 },
-        { "name": "insertSpaces", "ty": "Bool", "default": true },
-        { "name": "showMinimap", "ty": "Bool", "default": false },
-        { "name": "fontSize", "ty": "Float", "default": 13.0 },
-        { "name": "buffer", "ty": "Option(Handle)", "default": null }
-      ],
-      "events": [
-        { "name": "change", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "cursorMove", "params": [{ "name": "line", "ty": "Int" }, { "name": "column", "ty": "Int" }] },
+          "name": "click",
+          "params": []
+        },
         {
-          "name": "selectionChange",
+          "name": "mouse-down",
           "params": [
-            { "name": "startLine", "ty": "Int" },
-            { "name": "startColumn", "ty": "Int" },
-            { "name": "endLine", "ty": "Int" },
-            { "name": "endColumn", "ty": "Int" }
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
           ]
         },
-        { "name": "save", "params": [] },
-        { "name": "focus", "params": [] },
-        { "name": "blur", "params": [] }
-      ],
-      "slots": { "default": false, "named": ["gutter", "overlay"] }
-    },
-    {
-      "name": "TextArea",
-      "doc": "Multi-line GPU text editor input with optional auto-grow, line wrapping, and character limits.",
-      "properties": [
-        { "name": "value", "ty": "String", "default": "" },
-        { "name": "placeholder", "ty": "String", "default": "" },
-        { "name": "rows", "ty": "Int", "default": 4 },
-        { "name": "maxRows", "ty": "Int", "default": 0 },
-        { "name": "autoGrow", "ty": "Bool", "default": false },
-        { "name": "readOnly", "ty": "Bool", "default": false },
-        { "name": "disabled", "ty": "Bool", "default": false },
-        { "name": "maxLength", "ty": "Int", "default": 0 }
-      ],
-      "events": [
-        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "change", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "submit", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "focus", "params": [] },
-        { "name": "blur", "params": [] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "SearchInput",
-      "doc": "Desktop search input with case-sensitivity, whole-word, regex toggles, and match navigation.",
-      "properties": [
-        { "name": "value", "ty": "String", "default": "" },
-        { "name": "placeholder", "ty": "String", "default": "Search..." },
-        { "name": "matchCase", "ty": "Bool", "default": false },
-        { "name": "wholeWord", "ty": "Bool", "default": false },
-        { "name": "useRegex", "ty": "Bool", "default": false },
-        { "name": "matchIndex", "ty": "Int", "default": 0 },
-        { "name": "matchCount", "ty": "Int", "default": 0 },
-        { "name": "clearable", "ty": "Bool", "default": true },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "submit", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "clear", "params": [] },
-        { "name": "nextMatch", "params": [] },
-        { "name": "prevMatch", "params": [] },
         {
-          "name": "optionsChange",
+          "name": "mouse-up",
           "params": [
-            { "name": "matchCase", "ty": "Bool" },
-            { "name": "wholeWord", "ty": "Bool" },
-            { "name": "useRegex", "ty": "Bool" }
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
           ]
-        }
-      ],
-      "slots": { "default": false, "named": ["leading", "trailing"] }
-    },
-    {
-      "name": "Slider",
-      "doc": "Continuous or stepped GPU-rendered range slider control.",
-      "properties": [
-        { "name": "value", "ty": "Float", "default": 0.0 },
-        { "name": "min", "ty": "Float", "default": 0.0 },
-        { "name": "max", "ty": "Float", "default": 100.0 },
-        { "name": "step", "ty": "Float", "default": 1.0 },
-        { "name": "orientation", "ty": "String", "default": "horizontal" },
-        { "name": "disabled", "ty": "Bool", "default": false },
-        { "name": "showValue", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "input", "params": [{ "name": "value", "ty": "Float" }] },
-        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] },
-        { "name": "commit", "params": [{ "name": "value", "ty": "Float" }] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "NumberInput",
-      "doc": "Numeric stepper input supporting bounds, decimal precision, prefix/suffix units, and drag scrubbing.",
-      "properties": [
-        { "name": "value", "ty": "Float", "default": 0.0 },
-        { "name": "min", "ty": "Option(Float)", "default": null },
-        { "name": "max", "ty": "Option(Float)", "default": null },
-        { "name": "step", "ty": "Float", "default": 1.0 },
-        { "name": "precision", "ty": "Int", "default": 0 },
-        { "name": "prefix", "ty": "String", "default": "" },
-        { "name": "suffix", "ty": "String", "default": "" },
-        { "name": "disabled", "ty": "Bool", "default": false },
-        { "name": "readOnly", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "input", "params": [{ "name": "value", "ty": "Float" }] },
-        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "ColorPicker",
-      "doc": "GPU-rendered RGBA/HSLA color picker with spectrum plane, alpha slider, and preset swatches.",
-      "properties": [
-        { "name": "value", "ty": "String", "default": "#3b82f6" },
-        { "name": "format", "ty": "String", "default": "hex" },
-        { "name": "showAlpha", "ty": "Bool", "default": true },
-        { "name": "presets", "ty": "List(String)", "default": [] },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "DatePicker",
-      "doc": "Desktop calendar date picker with keyboard navigation and date range constraints.",
-      "properties": [
-        { "name": "value", "ty": "String", "default": "" },
-        { "name": "minDate", "ty": "String", "default": "" },
-        { "name": "maxDate", "ty": "String", "default": "" },
-        { "name": "format", "ty": "String", "default": "YYYY-MM-DD" },
-        { "name": "placeholder", "ty": "String", "default": "Select date" },
-        { "name": "firstDayOfWeek", "ty": "Int", "default": 0 },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "change", "params": [{ "name": "value", "ty": "String" }] },
-        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "TagInput",
-      "doc": "Multi-value token and chip input for tags, filters, and recipients.",
-      "properties": [
-        { "name": "tags", "ty": "List(String)", "default": [] },
-        { "name": "placeholder", "ty": "String", "default": "Add tag..." },
-        { "name": "allowDuplicates", "ty": "Bool", "default": false },
-        { "name": "maxTags", "ty": "Int", "default": 0 },
-        { "name": "delimiters", "ty": "List(String)", "default": [","] },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "change", "params": [{ "name": "tags", "ty": "List(String)" }] },
-        { "name": "add", "params": [{ "name": "tag", "ty": "String" }] },
-        { "name": "remove", "params": [{ "name": "tag", "ty": "String" }, { "name": "index", "ty": "Int" }] }
-      ],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "KeybindingHint",
-      "doc": "Platform-aware keyboard shortcut keycap indicator (e.g. `mod+k` rendered as Cmd+K or Ctrl+K).",
-      "properties": [
-        { "name": "keys", "ty": "String", "required": true },
-        { "name": "size", "ty": "String", "default": "sm" },
-        { "name": "variant", "ty": "String", "default": "subtle" },
-        { "name": "platform", "ty": "String", "default": "auto" }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "SegmentedControl",
-      "doc": "Mutually exclusive segmented button group for mode and view switching.",
-      "properties": [
-        { "name": "value", "ty": "String", "default": "" },
-        { "name": "options", "ty": "List(String)", "default": [] },
-        { "name": "size", "ty": "String", "default": "md" },
-        { "name": "fullWidth", "ty": "Bool", "default": false },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "change", "params": [{ "name": "value", "ty": "String" }, { "name": "index", "ty": "Int" }] }
-      ],
-      "slots": { "default": true, "named": [] }
-    },
-    {
-      "name": "RadioGroup",
-      "doc": "Mutually exclusive desktop radio button group with keyboard arrow navigation.",
-      "properties": [
-        { "name": "value", "ty": "String", "default": "" },
-        { "name": "name", "ty": "String", "default": "" },
-        { "name": "orientation", "ty": "String", "default": "vertical" },
-        { "name": "disabled", "ty": "Bool", "default": false }
-      ],
-      "events": [
-        { "name": "change", "params": [{ "name": "value", "ty": "String" }] }
-      ],
-      "slots": { "default": true, "named": [] }
-    },
-    {
-      "name": "DataTable",
-      "doc": "Virtualized GPU data grid supporting column sorting, resizing, sticky headers, and row selection.",
-      "properties": [
-        { "name": "columns", "ty": "List(Any)", "default": [] },
-        { "name": "rows", "ty": "List(Any)", "default": [] },
-        { "name": "sortColumn", "ty": "String", "default": "" },
-        { "name": "sortDirection", "ty": "String", "default": "asc" },
-        { "name": "selectedRowIds", "ty": "List(String)", "default": [] },
-        { "name": "multiSelect", "ty": "Bool", "default": false },
-        { "name": "resizableColumns", "ty": "Bool", "default": true },
-        { "name": "rowHeight", "ty": "Float", "default": 32.0 },
-        { "name": "stickyHeader", "ty": "Bool", "default": true }
-      ],
-      "events": [
-        { "name": "sort", "params": [{ "name": "column", "ty": "String" }, { "name": "direction", "ty": "String" }] },
-        { "name": "select", "params": [{ "name": "rowIds", "ty": "List(String)" }] },
-        { "name": "rowActivate", "params": [{ "name": "rowId", "ty": "String" }, { "name": "index", "ty": "Int" }] },
-        { "name": "columnResize", "params": [{ "name": "column", "ty": "String" }, { "name": "width", "ty": "Float" }] }
-      ],
-      "slots": { "default": true, "named": ["header", "empty", "footer"] }
-    },
-    {
-      "name": "Badge",
-      "doc": "Compact status pill, tag, or numeric counter badge.",
-      "properties": [
-        { "name": "label", "ty": "String", "default": "" },
-        { "name": "variant", "ty": "String", "default": "default" },
-        { "name": "size", "ty": "String", "default": "md" },
-        { "name": "dot", "ty": "Bool", "default": false }
-      ],
-      "events": [],
-      "slots": { "default": true, "named": ["icon"] }
-    },
-    {
-      "name": "Avatar",
-      "doc": "User or workspace avatar displaying a GPU image or initials fallback with optional presence dot.",
-      "properties": [
-        { "name": "src", "ty": "String", "default": "" },
-        { "name": "alt", "ty": "String", "default": "" },
-        { "name": "initials", "ty": "String", "default": "" },
-        { "name": "size", "ty": "Int", "default": 32 },
-        { "name": "shape", "ty": "String", "default": "circle" },
-        { "name": "status", "ty": "String", "default": "none" }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": ["badge"] }
-    },
-    {
-      "name": "Icon",
-      "doc": "Named vector icon rendered directly on GPU with theme-aware tinting and sizing.",
-      "properties": [
-        { "name": "name", "ty": "String", "required": true },
-        { "name": "size", "ty": "Float", "default": 16.0 },
-        { "name": "color", "ty": "String", "default": "currentColor" },
-        { "name": "strokeWidth", "ty": "Float", "default": 1.5 },
-        { "name": "label", "ty": "String", "default": "" }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "Divider",
-      "doc": "Horizontal or vertical hairline separator with optional centered text label.",
-      "properties": [
-        { "name": "orientation", "ty": "String", "default": "horizontal" },
-        { "name": "label", "ty": "String", "default": "" },
-        { "name": "inset", "ty": "Float", "default": 0.0 }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "ProgressBar",
-      "doc": "Determinate or indeterminate GPU-rendered linear progress bar.",
-      "properties": [
-        { "name": "value", "ty": "Float", "default": 0.0 },
-        { "name": "max", "ty": "Float", "default": 100.0 },
-        { "name": "indeterminate", "ty": "Bool", "default": false },
-        { "name": "variant", "ty": "String", "default": "default" },
-        { "name": "showLabel", "ty": "Bool", "default": false },
-        { "name": "label", "ty": "String", "default": "" }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "Spinner",
-      "doc": "Animated GPU loading indicator spinner.",
-      "properties": [
-        { "name": "size", "ty": "Float", "default": 16.0 },
-        { "name": "color", "ty": "String", "default": "currentColor" },
-        { "name": "label", "ty": "String", "default": "Loading" },
-        { "name": "speedMs", "ty": "Int", "default": 800 }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "TimeSeriesChart",
-      "doc": "GPU-accelerated interactive time-series line and area chart with crosshair tooltip and range zoom.",
-      "properties": [
-        { "name": "series", "ty": "List(Any)", "default": [] },
-        { "name": "xLabel", "ty": "String", "default": "" },
-        { "name": "yLabel", "ty": "String", "default": "" },
-        { "name": "yMin", "ty": "Option(Float)", "default": null },
-        { "name": "yMax", "ty": "Option(Float)", "default": null },
-        { "name": "showGrid", "ty": "Bool", "default": true },
-        { "name": "showLegend", "ty": "Bool", "default": true },
-        { "name": "showTooltip", "ty": "Bool", "default": true },
-        { "name": "interactive", "ty": "Bool", "default": true },
-        { "name": "zoomable", "ty": "Bool", "default": true }
-      ],
-      "events": [
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
         {
           "name": "hover",
           "params": [
-            { "name": "seriesIndex", "ty": "Int" },
-            { "name": "pointIndex", "ty": "Int" },
-            { "name": "timestamp", "ty": "Float" },
-            { "name": "value", "ty": "Float" }
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
           ]
         },
-        { "name": "selectRange", "params": [{ "name": "start", "ty": "Float" }, { "name": "end", "ty": "Float" }] }
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
       ],
-      "slots": { "default": false, "named": ["tooltip", "legend", "empty"] }
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": true,
+        "named": []
+      },
+      "doc": "GPUI fixed-extent virtualized list (`gpui::uniform_list`) for high-throughput GPU scrolling.",
+      "style_groups": [
+        "box_model",
+        "layout",
+        "visual"
+      ],
+      "allowed_styles": {
+        "align-content": "AlignContent",
+        "align-items": "AlignItems",
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "background": "color",
+        "background-color": "color",
+        "border": "any",
+        "border-bottom": "any",
+        "border-bottom-left-radius": "Length",
+        "border-bottom-right-radius": "Length",
+        "border-bottom-width": "AbsoluteLength",
+        "border-color": "color",
+        "border-left": "any",
+        "border-left-width": "AbsoluteLength",
+        "border-radius": "Length",
+        "border-right": "any",
+        "border-right-width": "AbsoluteLength",
+        "border-style": "BorderStyle",
+        "border-top": "any",
+        "border-top-left-radius": "Length",
+        "border-top-right-radius": "Length",
+        "border-top-width": "AbsoluteLength",
+        "border-width": "AbsoluteLength",
+        "bottom": "Length",
+        "box-shadow": "any",
+        "column-gap": "Length",
+        "corner-radius": "Length",
+        "cursor": "CursorStyle",
+        "display": "Display",
+        "flex": "any",
+        "flex-basis": "Length",
+        "flex-direction": "FlexDirection",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-wrap": "FlexWrap",
+        "gap": "Length",
+        "grid-column": "any",
+        "grid-row": "any",
+        "grid-template-columns": "any",
+        "grid-template-rows": "any",
+        "height": "Length",
+        "inset": "Length",
+        "justify-content": "JustifyContent",
+        "left": "Length",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "overflow": "Overflow",
+        "overflow-x": "Overflow",
+        "overflow-y": "Overflow",
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "row-gap": "Length",
+        "scrollbar-width": "Length",
+        "top": "Length",
+        "visibility": "Visibility",
+        "width": "Length"
+      }
     },
     {
-      "name": "Sparkline",
-      "doc": "Compact inline GPU mini-chart for telemetry cells, cards, and status bars.",
+      "name": "gpui::list",
       "properties": [
-        { "name": "values", "ty": "List(Float)", "default": [] },
-        { "name": "variant", "ty": "String", "default": "line" },
-        { "name": "color", "ty": "String", "default": "currentColor" },
-        { "name": "fillOpacity", "ty": "Float", "default": 0.15 },
-        { "name": "strokeWidth", "ty": "Float", "default": 1.5 },
-        { "name": "showEndpoint", "ty": "Bool", "default": false }
-      ],
-      "events": [],
-      "slots": { "default": false, "named": [] }
-    },
-    {
-      "name": "DiffView",
-      "doc": "Side-by-side or unified GPU-rendered syntax-highlighted diff viewer with hunk actions.",
-      "properties": [
-        { "name": "original", "ty": "String", "default": "" },
-        { "name": "modified", "ty": "String", "default": "" },
-        { "name": "language", "ty": "String", "default": "plain" },
-        { "name": "mode", "ty": "String", "default": "split" },
-        { "name": "showLineNumbers", "ty": "Bool", "default": true },
-        { "name": "ignoreWhitespace", "ty": "Bool", "default": false },
-        { "name": "contextLines", "ty": "Int", "default": 3 }
+        {
+          "name": "item-count",
+          "ty": "Int",
+          "default": null
+        },
+        {
+          "name": "alignment",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "top"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "overdraw",
+          "ty": "Float",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Float": 100.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "list-state",
+          "ty": "Option(Handle)",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "sizing-behavior",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "infer"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
       ],
       "events": [
-        { "name": "hunkAction", "params": [{ "name": "hunkIndex", "ty": "Int" }, { "name": "action", "ty": "String" }] },
-        { "name": "lineClick", "params": [{ "name": "side", "ty": "String" }, { "name": "line", "ty": "Int" }] }
+        {
+          "name": "scroll",
+          "params": [
+            {
+              "name": "offset",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
       ],
-      "slots": { "default": false, "named": ["header"] }
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": true,
+        "named": []
+      },
+      "doc": "GPUI variable-height virtualized list (`gpui::list`) backed by a `ListState`.",
+      "style_groups": [
+        "box_model",
+        "layout",
+        "visual"
+      ],
+      "allowed_styles": {
+        "align-content": "AlignContent",
+        "align-items": "AlignItems",
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "background": "color",
+        "background-color": "color",
+        "border": "any",
+        "border-bottom": "any",
+        "border-bottom-left-radius": "Length",
+        "border-bottom-right-radius": "Length",
+        "border-bottom-width": "AbsoluteLength",
+        "border-color": "color",
+        "border-left": "any",
+        "border-left-width": "AbsoluteLength",
+        "border-radius": "Length",
+        "border-right": "any",
+        "border-right-width": "AbsoluteLength",
+        "border-style": "BorderStyle",
+        "border-top": "any",
+        "border-top-left-radius": "Length",
+        "border-top-right-radius": "Length",
+        "border-top-width": "AbsoluteLength",
+        "border-width": "AbsoluteLength",
+        "bottom": "Length",
+        "box-shadow": "any",
+        "column-gap": "Length",
+        "corner-radius": "Length",
+        "cursor": "CursorStyle",
+        "display": "Display",
+        "flex": "any",
+        "flex-basis": "Length",
+        "flex-direction": "FlexDirection",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-wrap": "FlexWrap",
+        "gap": "Length",
+        "grid-column": "any",
+        "grid-row": "any",
+        "grid-template-columns": "any",
+        "grid-template-rows": "any",
+        "height": "Length",
+        "inset": "Length",
+        "justify-content": "JustifyContent",
+        "left": "Length",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "overflow": "Overflow",
+        "overflow-x": "Overflow",
+        "overflow-y": "Overflow",
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "row-gap": "Length",
+        "scrollbar-width": "Length",
+        "top": "Length",
+        "visibility": "Visibility",
+        "width": "Length"
+      }
     },
     {
-      "name": "MarkdownView",
-      "doc": "GPU-rendered CommonMark/GFM rich document viewer supporting syntax-highlighted code blocks and interactive task lists.",
+      "name": "gpui::anchored",
       "properties": [
-        { "name": "source", "ty": "String", "default": "" },
-        { "name": "selectable", "ty": "Bool", "default": true },
-        { "name": "syntaxHighlight", "ty": "Bool", "default": true },
-        { "name": "baseUrl", "ty": "String", "default": "" }
+        {
+          "name": "anchor",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "top-left"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "position-x",
+          "ty": "Float",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Float": 0.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "position-y",
+          "ty": "Float",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Float": 0.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "offset-x",
+          "ty": "Float",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Float": 0.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "offset-y",
+          "ty": "Float",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Float": 0.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "fit-mode",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": "switch-anchor"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "snap-to-window",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": true
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "snap-margin",
+          "ty": "Float",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Float": 0.0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
       ],
       "events": [
-        { "name": "linkClick", "params": [{ "name": "href", "ty": "String" }] },
-        { "name": "taskToggle", "params": [{ "name": "index", "ty": "Int" }, { "name": "checked", "ty": "Bool" }] }
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
       ],
-      "slots": { "default": false, "named": [] }
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": true,
+        "named": []
+      },
+      "doc": "GPUI floating overlay anchor container (`gpui::anchored`) with window-bounds clamping and corner snapping.",
+      "style_groups": [],
+      "allowed_styles": null
     },
     {
-      "name": "TerminalView",
-      "doc": "Embedded GPU-rendered PTY terminal emulator surface backed by a host session Handle.",
+      "name": "gpui::deferred",
       "properties": [
-        { "name": "session", "ty": "Handle", "required": true },
-        { "name": "fontFamily", "ty": "String", "default": "monospace" },
-        { "name": "fontSize", "ty": "Float", "default": 13.0 },
-        { "name": "scrollback", "ty": "Int", "default": 10000 },
-        { "name": "cursorStyle", "ty": "String", "default": "block" },
-        { "name": "cursorBlink", "ty": "Bool", "default": true },
-        { "name": "readOnly", "ty": "Bool", "default": false }
+        {
+          "name": "priority",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Int": 0
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
       ],
       "events": [
-        { "name": "data", "params": [{ "name": "input", "ty": "String" }] },
-        { "name": "resize", "params": [{ "name": "cols", "ty": "Int" }, { "name": "rows", "ty": "Int" }] },
-        { "name": "titleChange", "params": [{ "name": "title", "ty": "String" }] },
-        { "name": "exit", "params": [{ "name": "code", "ty": "Int" }] },
-        { "name": "bell", "params": [] }
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
       ],
-      "slots": { "default": false, "named": [] }
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": true,
+        "named": []
+      },
+      "doc": "GPUI deferred-paint wrapper (`gpui::deferred`) elevating children to a higher z-order paint priority pass.",
+      "style_groups": [],
+      "allowed_styles": null
+    },
+    {
+      "name": "gpui::surface",
+      "properties": [
+        {
+          "name": "source",
+          "ty": "Handle",
+          "default": null
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": false,
+        "named": []
+      },
+      "doc": "GPUI hardware-backed pixel/video surface element (`gpui::surface`) displaying a native GPU texture Handle.",
+      "style_groups": [
+        "box_model",
+        "visual"
+      ],
+      "allowed_styles": {
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "background": "color",
+        "background-color": "color",
+        "border": "any",
+        "border-bottom": "any",
+        "border-bottom-left-radius": "Length",
+        "border-bottom-right-radius": "Length",
+        "border-bottom-width": "AbsoluteLength",
+        "border-color": "color",
+        "border-left": "any",
+        "border-left-width": "AbsoluteLength",
+        "border-radius": "Length",
+        "border-right": "any",
+        "border-right-width": "AbsoluteLength",
+        "border-style": "BorderStyle",
+        "border-top": "any",
+        "border-top-left-radius": "Length",
+        "border-top-right-radius": "Length",
+        "border-top-width": "AbsoluteLength",
+        "border-width": "AbsoluteLength",
+        "bottom": "Length",
+        "box-shadow": "any",
+        "corner-radius": "Length",
+        "cursor": "CursorStyle",
+        "flex-basis": "Length",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "grid-column": "any",
+        "grid-row": "any",
+        "height": "Length",
+        "inset": "Length",
+        "left": "Length",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "top": "Length",
+        "visibility": "Visibility",
+        "width": "Length"
+      }
+    },
+    {
+      "name": "gpui::text",
+      "properties": [
+        {
+          "name": "content",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": true,
+        "named": []
+      },
+      "doc": "GPUI GPU-shaped plain text element (`SharedString` / text layout run).",
+      "style_groups": [
+        "box_model",
+        "typography"
+      ],
+      "allowed_styles": {
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "bottom": "Length",
+        "color": "color",
+        "flex-basis": "Length",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "font-family": "string",
+        "font-size": "AbsoluteLength",
+        "font-style": "FontStyle",
+        "font-weight": "FontWeight",
+        "grid-column": "any",
+        "grid-row": "any",
+        "height": "Length",
+        "inset": "Length",
+        "left": "Length",
+        "line-clamp": {
+          "kind": "number",
+          "min": 1.0
+        },
+        "line-height": "LineHeight",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "text-align": "TextAlign",
+        "text-decoration": "TextDecoration",
+        "text-overflow": "TextOverflow",
+        "top": "Length",
+        "visibility": "Visibility",
+        "white-space": "WhiteSpace",
+        "width": "Length"
+      }
+    },
+    {
+      "name": "gpui::styled_text",
+      "properties": [
+        {
+          "name": "content",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "highlights",
+          "ty": "List(Any)",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": true,
+        "named": []
+      },
+      "doc": "GPUI rich inline text element (`gpui::StyledText`) supporting per-range highlight styling.",
+      "style_groups": [
+        "box_model",
+        "typography"
+      ],
+      "allowed_styles": {
+        "align-self": "AlignItems",
+        "aspect-ratio": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "bottom": "Length",
+        "color": "color",
+        "flex-basis": "Length",
+        "flex-grow": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "flex-shrink": {
+          "kind": "number",
+          "min": 0.0
+        },
+        "font-family": "string",
+        "font-size": "AbsoluteLength",
+        "font-style": "FontStyle",
+        "font-weight": "FontWeight",
+        "grid-column": "any",
+        "grid-row": "any",
+        "height": "Length",
+        "inset": "Length",
+        "left": "Length",
+        "line-clamp": {
+          "kind": "number",
+          "min": 1.0
+        },
+        "line-height": "LineHeight",
+        "margin": "Length",
+        "margin-bottom": "Length",
+        "margin-left": "Length",
+        "margin-right": "Length",
+        "margin-top": "Length",
+        "margin-x": "Length",
+        "margin-y": "Length",
+        "max-height": "Length",
+        "max-width": "Length",
+        "min-height": "Length",
+        "min-width": "Length",
+        "opacity": {
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0
+        },
+        "padding": "Length",
+        "padding-bottom": "Length",
+        "padding-left": "Length",
+        "padding-right": "Length",
+        "padding-top": "Length",
+        "padding-x": "Length",
+        "padding-y": "Length",
+        "position": "Position",
+        "right": "Length",
+        "text-align": "TextAlign",
+        "text-decoration": "TextDecoration",
+        "text-overflow": "TextOverflow",
+        "top": "Length",
+        "visibility": "Visibility",
+        "white-space": "WhiteSpace",
+        "width": "Length"
+      }
+    },
+    {
+      "name": "gpui::empty",
+      "properties": [
+        {
+          "name": "id",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": "Null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "events": [
+        {
+          "name": "click",
+          "params": []
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "params": []
+        },
+        {
+          "name": "blur",
+          "params": []
+        }
+      ],
+      "fallback": [],
+      "provider_port": "gpui",
+      "provider_pack": null,
+      "slots": {
+        "default": false,
+        "named": []
+      },
+      "doc": "GPUI zero-size no-op placeholder element (`gpui::empty`).",
+      "style_groups": [],
+      "allowed_styles": null
     }
   ],
-  "styles": [
-    "display", "flex", "flex-direction", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
-    "align-items", "align-self", "align-content", "justify-content",
-    "gap", "row-gap", "column-gap",
-    "grid-template-columns", "grid-template-rows", "grid-column", "grid-row",
-    "position", "top", "right", "bottom", "left", "inset",
-    "aspect-ratio", "overflow", "overflow-x", "overflow-y",
-
-    "padding", "padding-top", "padding-right", "padding-bottom", "padding-left", "padding-x", "padding-y",
-    "margin", "margin-top", "margin-right", "margin-bottom", "margin-left", "margin-x", "margin-y",
-    "width", "height", "min-width", "min-height", "max-width", "max-height",
-    "border", "border-width", "border-color", "border-style",
-    "border-top", "border-right", "border-bottom", "border-left",
-    "border-top-width", "border-right-width", "border-bottom-width", "border-left-width",
-    "border-radius", "corner-radius",
-    "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius",
-
-    "color", "background", "background-color",
-    "font-family", "font-size", "font-weight", "font-style", "line-height",
-    "text-align", "text-decoration", "white-space", "text-overflow", "line-clamp",
-    "opacity", "box-shadow", "cursor", "visibility", "scrollbar-width"
+  "ports": [
+    {
+      "name": "gpui",
+      "kind": "target",
+      "for_target": null,
+      "compatible_targets": [],
+      "form": "desktop",
+      "capabilities": [
+        "hover",
+        "pointer",
+        "rich_layout",
+        "gpu",
+        "native_tooltips",
+        "keybindings"
+      ],
+      "protocols": [
+        "a11y",
+        "tooltip",
+        "focus",
+        "shortcuts"
+      ],
+      "global_props": [
+        {
+          "name": "id",
+          "ty": "String",
+          "required": false,
+          "default": null,
+          "doc": null
+        },
+        {
+          "name": "tab-index",
+          "ty": "Int",
+          "required": false,
+          "default": null,
+          "doc": null
+        },
+        {
+          "name": "focusable",
+          "ty": "Bool",
+          "required": false,
+          "default": false,
+          "doc": null
+        }
+      ],
+      "global_events": [
+        {
+          "name": "click",
+          "params": [],
+          "doc": null
+        },
+        {
+          "name": "mouse-down",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ],
+          "doc": null
+        },
+        {
+          "name": "mouse-up",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "button",
+              "ty": "String",
+              "default": null
+            }
+          ],
+          "doc": null
+        },
+        {
+          "name": "mouse-move",
+          "params": [
+            {
+              "name": "x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "y",
+              "ty": "Float",
+              "default": null
+            }
+          ],
+          "doc": null
+        },
+        {
+          "name": "hover",
+          "params": [
+            {
+              "name": "hovered",
+              "ty": "Bool",
+              "default": null
+            }
+          ],
+          "doc": null
+        },
+        {
+          "name": "scroll-wheel",
+          "params": [
+            {
+              "name": "delta_x",
+              "ty": "Float",
+              "default": null
+            },
+            {
+              "name": "delta_y",
+              "ty": "Float",
+              "default": null
+            }
+          ],
+          "doc": null
+        },
+        {
+          "name": "key-down",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ],
+          "doc": null
+        },
+        {
+          "name": "key-up",
+          "params": [
+            {
+              "name": "key",
+              "ty": "String",
+              "default": null
+            }
+          ],
+          "doc": null
+        },
+        {
+          "name": "focus",
+          "params": [],
+          "doc": null
+        },
+        {
+          "name": "blur",
+          "params": [],
+          "doc": null
+        }
+      ],
+      "style_types": {
+        "AbsoluteLength": {
+          "kind": "dimension",
+          "units": [
+            "px",
+            "rem"
+          ]
+        },
+        "AlignContent": [
+          "start",
+          "end",
+          "flex-start",
+          "flex-end",
+          "center",
+          "stretch",
+          "space-between",
+          "space-evenly",
+          "space-around"
+        ],
+        "AlignItems": [
+          "flex-start",
+          "flex-end",
+          "center",
+          "baseline",
+          "stretch",
+          "start",
+          "end"
+        ],
+        "BorderStyle": [
+          "solid",
+          "dashed"
+        ],
+        "CursorStyle": [
+          "default",
+          "pointer",
+          "text",
+          "grab",
+          "grabbing",
+          "not-allowed",
+          "ew-resize",
+          "ns-resize",
+          "nesw-resize",
+          "nwse-resize",
+          "col-resize",
+          "row-resize",
+          "crosshair",
+          "copy",
+          "move",
+          "none"
+        ],
+        "Display": [
+          "flex",
+          "grid",
+          "block",
+          "none"
+        ],
+        "FlexDirection": [
+          "row",
+          "row-reverse",
+          "column",
+          "column-reverse"
+        ],
+        "FlexWrap": [
+          "nowrap",
+          "wrap",
+          "wrap-reverse"
+        ],
+        "FontStyle": [
+          "normal",
+          "italic",
+          "oblique"
+        ],
+        "FontWeight": [
+          "thin",
+          "extra-light",
+          "light",
+          "normal",
+          "medium",
+          "semibold",
+          "bold",
+          "extra-bold",
+          "black",
+          "100",
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "JustifyContent": [
+          "start",
+          "end",
+          "flex-start",
+          "flex-end",
+          "center",
+          "stretch",
+          "space-between",
+          "space-evenly",
+          "space-around"
+        ],
+        "Length": {
+          "kind": "dimension",
+          "units": [
+            "px",
+            "rem",
+            "%",
+            "vw",
+            "vh"
+          ]
+        },
+        "LineHeight": {
+          "kind": "dimension",
+          "units": [
+            "px",
+            "rem",
+            "%",
+            "unitless"
+          ]
+        },
+        "ObjectFit": [
+          "fill",
+          "contain",
+          "cover",
+          "scale-down",
+          "none"
+        ],
+        "Overflow": [
+          "visible",
+          "hidden",
+          "scroll"
+        ],
+        "Position": [
+          "relative",
+          "absolute"
+        ],
+        "TextAlign": [
+          "left",
+          "center",
+          "right"
+        ],
+        "TextDecoration": [
+          "none",
+          "underline",
+          "line-through"
+        ],
+        "TextOverflow": [
+          "clip",
+          "ellipsis"
+        ],
+        "Visibility": [
+          "visible",
+          "hidden"
+        ],
+        "WhiteSpace": [
+          "normal",
+          "nowrap"
+        ]
+      },
+      "style_groups": {
+        "box_model": {
+          "align-self": "AlignItems",
+          "aspect-ratio": {
+            "kind": "number",
+            "min": 0.0
+          },
+          "bottom": "Length",
+          "flex-basis": "Length",
+          "flex-grow": {
+            "kind": "number",
+            "min": 0.0
+          },
+          "flex-shrink": {
+            "kind": "number",
+            "min": 0.0
+          },
+          "grid-column": "any",
+          "grid-row": "any",
+          "height": "Length",
+          "inset": "Length",
+          "left": "Length",
+          "margin": "Length",
+          "margin-bottom": "Length",
+          "margin-left": "Length",
+          "margin-right": "Length",
+          "margin-top": "Length",
+          "margin-x": "Length",
+          "margin-y": "Length",
+          "max-height": "Length",
+          "max-width": "Length",
+          "min-height": "Length",
+          "min-width": "Length",
+          "padding": "Length",
+          "padding-bottom": "Length",
+          "padding-left": "Length",
+          "padding-right": "Length",
+          "padding-top": "Length",
+          "padding-x": "Length",
+          "padding-y": "Length",
+          "position": "Position",
+          "right": "Length",
+          "top": "Length",
+          "width": "Length"
+        },
+        "layout": {
+          "align-content": "AlignContent",
+          "align-items": "AlignItems",
+          "column-gap": "Length",
+          "display": "Display",
+          "flex": "any",
+          "flex-direction": "FlexDirection",
+          "flex-wrap": "FlexWrap",
+          "gap": "Length",
+          "grid-template-columns": "any",
+          "grid-template-rows": "any",
+          "justify-content": "JustifyContent",
+          "overflow": "Overflow",
+          "overflow-x": "Overflow",
+          "overflow-y": "Overflow",
+          "row-gap": "Length",
+          "scrollbar-width": "Length"
+        },
+        "typography": {
+          "color": "color",
+          "font-family": "string",
+          "font-size": "AbsoluteLength",
+          "font-style": "FontStyle",
+          "font-weight": "FontWeight",
+          "line-clamp": {
+            "kind": "number",
+            "min": 1.0
+          },
+          "line-height": "LineHeight",
+          "text-align": "TextAlign",
+          "text-decoration": "TextDecoration",
+          "text-overflow": "TextOverflow",
+          "white-space": "WhiteSpace"
+        },
+        "visual": {
+          "background": "color",
+          "background-color": "color",
+          "border": "any",
+          "border-bottom": "any",
+          "border-bottom-left-radius": "Length",
+          "border-bottom-right-radius": "Length",
+          "border-bottom-width": "AbsoluteLength",
+          "border-color": "color",
+          "border-left": "any",
+          "border-left-width": "AbsoluteLength",
+          "border-radius": "Length",
+          "border-right": "any",
+          "border-right-width": "AbsoluteLength",
+          "border-style": "BorderStyle",
+          "border-top": "any",
+          "border-top-left-radius": "Length",
+          "border-top-right-radius": "Length",
+          "border-top-width": "AbsoluteLength",
+          "border-width": "AbsoluteLength",
+          "box-shadow": "any",
+          "corner-radius": "Length",
+          "cursor": "CursorStyle",
+          "opacity": {
+            "kind": "number",
+            "max": 1.0,
+            "min": 0.0
+          },
+          "visibility": "Visibility"
+        }
+      },
+      "primitives": [],
+      "widgets": [
+        "anchored",
+        "canvas",
+        "deferred",
+        "div",
+        "empty",
+        "img",
+        "list",
+        "styled_text",
+        "surface",
+        "svg",
+        "text",
+        "uniform_list"
+      ],
+      "components": [
+        {
+          "name": "div",
+          "doc": "Core GPUI flexbox/grid container element (`gpui::div`) implementing `Styled` and `InteractiveElement`.",
+          "properties": [
+            {
+              "name": "group",
+              "ty": "String",
+              "required": false,
+              "default": null,
+              "doc": null
+            },
+            {
+              "name": "scroll-handle",
+              "ty": "Option(Handle)",
+              "required": false,
+              "default": null,
+              "doc": null
+            }
+          ],
+          "events": [],
+          "slots": {
+            "default": true,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "layout",
+            "visual",
+            "typography"
+          ],
+          "styles": {},
+          "omit_styles": []
+        },
+        {
+          "name": "img",
+          "doc": "GPU-textured raster image element (`gpui::img`) supporting asset paths, files, and URIs.",
+          "properties": [
+            {
+              "name": "src",
+              "ty": "String",
+              "required": true,
+              "default": null,
+              "doc": null
+            },
+            {
+              "name": "alt",
+              "ty": "String",
+              "required": false,
+              "default": "",
+              "doc": null
+            },
+            {
+              "name": "grayscale",
+              "ty": "Bool",
+              "required": false,
+              "default": false,
+              "doc": null
+            },
+            {
+              "name": "cache",
+              "ty": "Bool",
+              "required": false,
+              "default": true,
+              "doc": null
+            }
+          ],
+          "events": [
+            {
+              "name": "load",
+              "params": [
+                {
+                  "name": "width",
+                  "ty": "Int",
+                  "default": null
+                },
+                {
+                  "name": "height",
+                  "ty": "Int",
+                  "default": null
+                }
+              ],
+              "doc": null
+            },
+            {
+              "name": "error",
+              "params": [
+                {
+                  "name": "message",
+                  "ty": "String",
+                  "default": null
+                }
+              ],
+              "doc": null
+            }
+          ],
+          "slots": {
+            "default": false,
+            "named": [
+              "loading",
+              "fallback"
+            ]
+          },
+          "style_groups": [
+            "box_model",
+            "visual"
+          ],
+          "styles": {
+            "object-fit": "ObjectFit"
+          },
+          "omit_styles": []
+        },
+        {
+          "name": "svg",
+          "doc": "GPU-rendered vector SVG graphic element (`gpui::svg`) from an asset or external path.",
+          "properties": [
+            {
+              "name": "path",
+              "ty": "String",
+              "required": false,
+              "default": "",
+              "doc": null
+            },
+            {
+              "name": "external-path",
+              "ty": "String",
+              "required": false,
+              "default": "",
+              "doc": null
+            }
+          ],
+          "events": [],
+          "slots": {
+            "default": false,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "visual"
+          ],
+          "styles": {
+            "color": "color"
+          },
+          "omit_styles": []
+        },
+        {
+          "name": "canvas",
+          "doc": "Direct GPU vector, path, and quad drawing surface (`gpui::canvas`) backed by a host paint Handle.",
+          "properties": [
+            {
+              "name": "surface",
+              "ty": "Handle",
+              "required": true,
+              "default": null,
+              "doc": null
+            },
+            {
+              "name": "clip",
+              "ty": "Bool",
+              "required": false,
+              "default": true,
+              "doc": null
+            }
+          ],
+          "events": [
+            {
+              "name": "resize",
+              "params": [
+                {
+                  "name": "width",
+                  "ty": "Float",
+                  "default": null
+                },
+                {
+                  "name": "height",
+                  "ty": "Float",
+                  "default": null
+                }
+              ],
+              "doc": null
+            }
+          ],
+          "slots": {
+            "default": false,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "visual"
+          ],
+          "styles": {},
+          "omit_styles": []
+        },
+        {
+          "name": "uniform_list",
+          "doc": "GPUI fixed-extent virtualized list (`gpui::uniform_list`) for high-throughput GPU scrolling.",
+          "properties": [
+            {
+              "name": "item-count",
+              "ty": "Int",
+              "required": true,
+              "default": null,
+              "doc": null
+            },
+            {
+              "name": "item-height",
+              "ty": "Float",
+              "required": false,
+              "default": 0.0,
+              "doc": null
+            },
+            {
+              "name": "overscan",
+              "ty": "Int",
+              "required": false,
+              "default": 5,
+              "doc": null
+            },
+            {
+              "name": "scroll-handle",
+              "ty": "Option(Handle)",
+              "required": false,
+              "default": null,
+              "doc": null
+            },
+            {
+              "name": "scroll-strategy",
+              "ty": "String",
+              "required": false,
+              "default": "nearest",
+              "doc": null
+            },
+            {
+              "name": "sizing-behavior",
+              "ty": "String",
+              "required": false,
+              "default": "infer",
+              "doc": null
+            },
+            {
+              "name": "anchor-bottom",
+              "ty": "Bool",
+              "required": false,
+              "default": false,
+              "doc": null
+            }
+          ],
+          "events": [
+            {
+              "name": "scroll",
+              "params": [
+                {
+                  "name": "offset",
+                  "ty": "Float",
+                  "default": null
+                },
+                {
+                  "name": "first_visible",
+                  "ty": "Int",
+                  "default": null
+                },
+                {
+                  "name": "last_visible",
+                  "ty": "Int",
+                  "default": null
+                }
+              ],
+              "doc": null
+            }
+          ],
+          "slots": {
+            "default": true,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "layout",
+            "visual"
+          ],
+          "styles": {},
+          "omit_styles": []
+        },
+        {
+          "name": "list",
+          "doc": "GPUI variable-height virtualized list (`gpui::list`) backed by a `ListState`.",
+          "properties": [
+            {
+              "name": "item-count",
+              "ty": "Int",
+              "required": true,
+              "default": null,
+              "doc": null
+            },
+            {
+              "name": "alignment",
+              "ty": "String",
+              "required": false,
+              "default": "top",
+              "doc": null
+            },
+            {
+              "name": "overdraw",
+              "ty": "Float",
+              "required": false,
+              "default": 100.0,
+              "doc": null
+            },
+            {
+              "name": "list-state",
+              "ty": "Option(Handle)",
+              "required": false,
+              "default": null,
+              "doc": null
+            },
+            {
+              "name": "sizing-behavior",
+              "ty": "String",
+              "required": false,
+              "default": "infer",
+              "doc": null
+            }
+          ],
+          "events": [
+            {
+              "name": "scroll",
+              "params": [
+                {
+                  "name": "offset",
+                  "ty": "Float",
+                  "default": null
+                }
+              ],
+              "doc": null
+            }
+          ],
+          "slots": {
+            "default": true,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "layout",
+            "visual"
+          ],
+          "styles": {},
+          "omit_styles": []
+        },
+        {
+          "name": "anchored",
+          "doc": "GPUI floating overlay anchor container (`gpui::anchored`) with window-bounds clamping and corner snapping.",
+          "properties": [
+            {
+              "name": "anchor",
+              "ty": "String",
+              "required": false,
+              "default": "top-left",
+              "doc": null
+            },
+            {
+              "name": "position-x",
+              "ty": "Float",
+              "required": false,
+              "default": 0.0,
+              "doc": null
+            },
+            {
+              "name": "position-y",
+              "ty": "Float",
+              "required": false,
+              "default": 0.0,
+              "doc": null
+            },
+            {
+              "name": "offset-x",
+              "ty": "Float",
+              "required": false,
+              "default": 0.0,
+              "doc": null
+            },
+            {
+              "name": "offset-y",
+              "ty": "Float",
+              "required": false,
+              "default": 0.0,
+              "doc": null
+            },
+            {
+              "name": "fit-mode",
+              "ty": "String",
+              "required": false,
+              "default": "switch-anchor",
+              "doc": null
+            },
+            {
+              "name": "snap-to-window",
+              "ty": "Bool",
+              "required": false,
+              "default": true,
+              "doc": null
+            },
+            {
+              "name": "snap-margin",
+              "ty": "Float",
+              "required": false,
+              "default": 0.0,
+              "doc": null
+            }
+          ],
+          "events": [],
+          "slots": {
+            "default": true,
+            "named": []
+          },
+          "style_groups": [],
+          "styles": {},
+          "omit_styles": []
+        },
+        {
+          "name": "deferred",
+          "doc": "GPUI deferred-paint wrapper (`gpui::deferred`) elevating children to a higher z-order paint priority pass.",
+          "properties": [
+            {
+              "name": "priority",
+              "ty": "Int",
+              "required": false,
+              "default": 0,
+              "doc": null
+            }
+          ],
+          "events": [],
+          "slots": {
+            "default": true,
+            "named": []
+          },
+          "style_groups": [],
+          "styles": {},
+          "omit_styles": []
+        },
+        {
+          "name": "surface",
+          "doc": "GPUI hardware-backed pixel/video surface element (`gpui::surface`) displaying a native GPU texture Handle.",
+          "properties": [
+            {
+              "name": "source",
+              "ty": "Handle",
+              "required": true,
+              "default": null,
+              "doc": null
+            }
+          ],
+          "events": [],
+          "slots": {
+            "default": false,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "visual"
+          ],
+          "styles": {},
+          "omit_styles": []
+        },
+        {
+          "name": "text",
+          "doc": "GPUI GPU-shaped plain text element (`SharedString` / text layout run).",
+          "properties": [
+            {
+              "name": "content",
+              "ty": "String",
+              "required": false,
+              "default": "",
+              "doc": null
+            }
+          ],
+          "events": [],
+          "slots": {
+            "default": true,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "typography"
+          ],
+          "styles": {
+            "opacity": {
+              "kind": "number",
+              "max": 1.0,
+              "min": 0.0
+            },
+            "visibility": "Visibility"
+          },
+          "omit_styles": []
+        },
+        {
+          "name": "styled_text",
+          "doc": "GPUI rich inline text element (`gpui::StyledText`) supporting per-range highlight styling.",
+          "properties": [
+            {
+              "name": "content",
+              "ty": "String",
+              "required": false,
+              "default": "",
+              "doc": null
+            },
+            {
+              "name": "highlights",
+              "ty": "List(Any)",
+              "required": false,
+              "default": null,
+              "doc": null
+            }
+          ],
+          "events": [],
+          "slots": {
+            "default": true,
+            "named": []
+          },
+          "style_groups": [
+            "box_model",
+            "typography"
+          ],
+          "styles": {
+            "opacity": {
+              "kind": "number",
+              "max": 1.0,
+              "min": 0.0
+            },
+            "visibility": "Visibility"
+          },
+          "omit_styles": []
+        },
+        {
+          "name": "empty",
+          "doc": "GPUI zero-size no-op placeholder element (`gpui::empty`).",
+          "properties": [],
+          "events": [],
+          "slots": {
+            "default": false,
+            "named": []
+          },
+          "style_groups": [],
+          "styles": {},
+          "omit_styles": []
+        }
+      ],
+      "enums": [],
+      "styles": [],
+      "events": [],
+      "normalizes": {}
+    }
   ],
-  "events": [
-    "click", "double-click", "right-click", "input", "change", "submit",
-    "focus", "blur", "key", "keydown", "keyup", "hover", "wheel", "drag"
+  "sources": [],
+  "components": [
+    {
+      "name": "std::Box",
+      "properties": [],
+      "states": [],
+      "derived": [],
+      "events": [],
+      "functions": [],
+      "styles": [
+        {
+          "name": "root",
+          "class_name": "y-Box-root",
+          "params": [],
+          "props": [
+            {
+              "name": "display",
+              "value": {
+                "Static": "flex"
+              }
+            },
+            {
+              "name": "flex-direction",
+              "value": {
+                "Static": "column"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        }
+      ],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::div",
+            "style_ref": {
+              "name": "root",
+              "args": []
+            },
+            "extra_styles": [],
+            "props": [],
+            "events": [],
+            "children": [
+              {
+                "Slot": {
+                  "name": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::Column",
+      "properties": [],
+      "states": [],
+      "derived": [],
+      "events": [],
+      "functions": [],
+      "styles": [
+        {
+          "name": "root",
+          "class_name": "y-Column-root",
+          "params": [],
+          "props": [
+            {
+              "name": "display",
+              "value": {
+                "Static": "flex"
+              }
+            },
+            {
+              "name": "flex-direction",
+              "value": {
+                "Static": "column"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        }
+      ],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::div",
+            "style_ref": {
+              "name": "root",
+              "args": []
+            },
+            "extra_styles": [],
+            "props": [],
+            "events": [],
+            "children": [
+              {
+                "Slot": {
+                  "name": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::Row",
+      "properties": [],
+      "states": [],
+      "derived": [],
+      "events": [],
+      "functions": [],
+      "styles": [
+        {
+          "name": "root",
+          "class_name": "y-Row-root",
+          "params": [],
+          "props": [
+            {
+              "name": "display",
+              "value": {
+                "Static": "flex"
+              }
+            },
+            {
+              "name": "flex-direction",
+              "value": {
+                "Static": "row"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        }
+      ],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::div",
+            "style_ref": {
+              "name": "root",
+              "args": []
+            },
+            "extra_styles": [],
+            "props": [],
+            "events": [],
+            "children": [
+              {
+                "Slot": {
+                  "name": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::Text",
+      "properties": [
+        {
+          "name": "content",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "states": [],
+      "derived": [],
+      "events": [],
+      "functions": [],
+      "styles": [],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::text",
+            "style_ref": null,
+            "extra_styles": [],
+            "props": [
+              [
+                "content",
+                {
+                  "ops": [
+                    {
+                      "LoadVar": "content"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "events": [],
+            "children": [
+              {
+                "Slot": {
+                  "name": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::Heading",
+      "properties": [
+        {
+          "name": "level",
+          "ty": "Int",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Int": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "states": [],
+      "derived": [],
+      "events": [],
+      "functions": [],
+      "styles": [
+        {
+          "name": "root",
+          "class_name": "y-Heading-root",
+          "params": [],
+          "props": [
+            {
+              "name": "font-weight",
+              "value": {
+                "Static": "bold"
+              }
+            },
+            {
+              "name": "font-size",
+              "value": {
+                "Static": "20px"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        }
+      ],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::text",
+            "style_ref": {
+              "name": "root",
+              "args": []
+            },
+            "extra_styles": [],
+            "props": [
+              [
+                "yuai:role",
+                {
+                  "ops": [
+                    {
+                      "PushConst": {
+                        "String": "heading"
+                      }
+                    }
+                  ]
+                }
+              ]
+            ],
+            "events": [],
+            "children": [
+              {
+                "Slot": {
+                  "name": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::Button",
+      "properties": [
+        {
+          "name": "disabled",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "states": [],
+      "derived": [],
+      "events": [
+        {
+          "name": "click",
+          "params": []
+        }
+      ],
+      "functions": [],
+      "styles": [
+        {
+          "name": "root",
+          "class_name": "y-Button-root",
+          "params": [],
+          "props": [
+            {
+              "name": "display",
+              "value": {
+                "Static": "flex"
+              }
+            },
+            {
+              "name": "flex-direction",
+              "value": {
+                "Static": "row"
+              }
+            },
+            {
+              "name": "align-items",
+              "value": {
+                "Static": "center"
+              }
+            },
+            {
+              "name": "justify-content",
+              "value": {
+                "Static": "center"
+              }
+            },
+            {
+              "name": "padding-x",
+              "value": {
+                "Static": "12px"
+              }
+            },
+            {
+              "name": "padding-y",
+              "value": {
+                "Static": "6px"
+              }
+            },
+            {
+              "name": "border-radius",
+              "value": {
+                "Static": "6px"
+              }
+            },
+            {
+              "name": "cursor",
+              "value": {
+                "Static": "pointer"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        }
+      ],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::div",
+            "style_ref": {
+              "name": "root",
+              "args": []
+            },
+            "extra_styles": [],
+            "props": [
+              [
+                "focusable",
+                {
+                  "ops": [
+                    {
+                      "PushConst": {
+                        "Bool": true
+                      }
+                    }
+                  ]
+                }
+              ],
+              [
+                "yuai:role",
+                {
+                  "ops": [
+                    {
+                      "PushConst": {
+                        "String": "button"
+                      }
+                    }
+                  ]
+                }
+              ],
+              [
+                "yuai:disabled",
+                {
+                  "ops": [
+                    {
+                      "LoadVar": "disabled"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "events": [
+              {
+                "event": "click",
+                "params": [],
+                "handler": {
+                  "ops": [
+                    {
+                      "EmitEvent": {
+                        "event": "click",
+                        "arg_count": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "children": [
+              {
+                "Slot": {
+                  "name": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::Image",
+      "properties": [
+        {
+          "name": "src",
+          "ty": "String",
+          "default": null
+        },
+        {
+          "name": "alt",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "states": [],
+      "derived": [],
+      "events": [],
+      "functions": [],
+      "styles": [],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::img",
+            "style_ref": null,
+            "extra_styles": [],
+            "props": [
+              [
+                "src",
+                {
+                  "ops": [
+                    {
+                      "LoadVar": "src"
+                    }
+                  ]
+                }
+              ],
+              [
+                "alt",
+                {
+                  "ops": [
+                    {
+                      "LoadVar": "alt"
+                    }
+                  ]
+                }
+              ]
+            ],
+            "events": [],
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::ScrollView",
+      "properties": [],
+      "states": [],
+      "derived": [],
+      "events": [],
+      "functions": [],
+      "styles": [
+        {
+          "name": "root",
+          "class_name": "y-ScrollView-root",
+          "params": [],
+          "props": [
+            {
+              "name": "display",
+              "value": {
+                "Static": "flex"
+              }
+            },
+            {
+              "name": "flex-direction",
+              "value": {
+                "Static": "column"
+              }
+            },
+            {
+              "name": "overflow-y",
+              "value": {
+                "Static": "scroll"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        }
+      ],
+      "render": [
+        {
+          "ComponentRef": {
+            "name": "gpui::div",
+            "style_ref": {
+              "name": "root",
+              "args": []
+            },
+            "extra_styles": [],
+            "props": [],
+            "events": [],
+            "children": [
+              {
+                "Slot": {
+                  "name": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "std::Dialog",
+      "properties": [
+        {
+          "name": "open",
+          "ty": "Bool",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "Bool": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "title",
+          "ty": "String",
+          "default": {
+            "ops": [
+              {
+                "PushConst": {
+                  "String": ""
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "states": [],
+      "derived": [],
+      "events": [
+        {
+          "name": "close",
+          "params": []
+        }
+      ],
+      "functions": [],
+      "styles": [
+        {
+          "name": "surface",
+          "class_name": "y-Dialog-surface",
+          "params": [],
+          "props": [
+            {
+              "name": "display",
+              "value": {
+                "Static": "flex"
+              }
+            },
+            {
+              "name": "flex-direction",
+              "value": {
+                "Static": "column"
+              }
+            },
+            {
+              "name": "padding",
+              "value": {
+                "Static": "16px"
+              }
+            },
+            {
+              "name": "border-radius",
+              "value": {
+                "Static": "8px"
+              }
+            },
+            {
+              "name": "border-width",
+              "value": {
+                "Static": "1px"
+              }
+            },
+            {
+              "name": "border-style",
+              "value": {
+                "Static": "solid"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        },
+        {
+          "name": "header",
+          "class_name": "y-Dialog-header",
+          "params": [],
+          "props": [
+            {
+              "name": "font-weight",
+              "value": {
+                "Static": "bold"
+              }
+            },
+            {
+              "name": "font-size",
+              "value": {
+                "Static": "16px"
+              }
+            },
+            {
+              "name": "margin-bottom",
+              "value": {
+                "Static": "8px"
+              }
+            }
+          ],
+          "rules": [],
+          "state_rules": []
+        }
+      ],
+      "render": [
+        {
+          "If": {
+            "cond": {
+              "ops": [
+                {
+                  "LoadVar": "open"
+                }
+              ]
+            },
+            "then_branch": [
+              {
+                "ComponentRef": {
+                  "name": "gpui::anchored",
+                  "style_ref": null,
+                  "extra_styles": [],
+                  "props": [
+                    [
+                      "anchor",
+                      {
+                        "ops": [
+                          {
+                            "PushConst": {
+                              "String": "top-left"
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    [
+                      "snap-to-window",
+                      {
+                        "ops": [
+                          {
+                            "PushConst": {
+                              "Bool": true
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  ],
+                  "events": [],
+                  "children": [
+                    {
+                      "ComponentRef": {
+                        "name": "gpui::div",
+                        "style_ref": {
+                          "name": "surface",
+                          "args": []
+                        },
+                        "extra_styles": [],
+                        "props": [
+                          [
+                            "yuai:role",
+                            {
+                              "ops": [
+                                {
+                                  "PushConst": {
+                                    "String": "dialog"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            "yuai:label",
+                            {
+                              "ops": [
+                                {
+                                  "LoadVar": "title"
+                                }
+                              ]
+                            }
+                          ],
+                          [
+                            "yuai:focus-trap",
+                            {
+                              "ops": [
+                                {
+                                  "PushConst": {
+                                    "Bool": true
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        ],
+                        "events": [],
+                        "children": [
+                          {
+                            "If": {
+                              "cond": {
+                                "ops": [
+                                  {
+                                    "LoadVar": "title"
+                                  },
+                                  {
+                                    "PushConst": {
+                                      "String": ""
+                                    }
+                                  },
+                                  "Neq"
+                                ]
+                              },
+                              "then_branch": [
+                                {
+                                  "ComponentRef": {
+                                    "name": "gpui::text",
+                                    "style_ref": {
+                                      "name": "header",
+                                      "args": []
+                                    },
+                                    "extra_styles": [],
+                                    "props": [],
+                                    "events": [],
+                                    "children": [
+                                      {
+                                        "TextExpr": {
+                                          "ops": [
+                                            {
+                                              "LoadVar": "title"
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "else_branch": []
+                            }
+                          },
+                          {
+                            "Slot": {
+                              "name": null
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "else_branch": []
+          }
+        }
+      ]
+    }
   ],
-  "normalizes": {}
+  "tests": []
 }
