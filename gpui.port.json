@@ -17,6 +17,56 @@
     "CommandPalette",
     "TimeSeriesChart"
   ],
+  "components": [
+    {
+      "name": "SplitPane",
+      "doc": "Resizable two-pane GPU-accelerated split container.",
+      "properties": [
+        { "name": "axis", "ty": "String", "default": "horizontal" },
+        { "name": "ratio", "ty": "Float", "default": 0.5 }
+      ],
+      "events": [
+        { "name": "resize", "params": [{ "name": "ratio", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["first", "second"] }
+    },
+    {
+      "name": "TabBar",
+      "doc": "GPU-rendered desktop tab bar.",
+      "properties": [
+        { "name": "activeIndex", "ty": "Int", "default": 0 }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "close", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["leading", "trailing"] }
+    },
+    {
+      "name": "CommandPalette",
+      "doc": "Fuzzy-searchable floating keyboard command palette.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "placeholder", "ty": "String", "default": "Type a command..." }
+      ],
+      "events": [
+        { "name": "queryChange", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Canvas",
+      "doc": "Direct GPUI vector/quad drawing surface backed by a host Handle.",
+      "properties": [
+        { "name": "surface", "ty": "Handle", "required": true }
+      ],
+      "events": [
+        { "name": "pointerMove", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    }
+  ],
   "styles": [
     "display", "flex", "flex-direction", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
     "align-items", "align-self", "align-content", "justify-content",
