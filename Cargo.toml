@@ -1,0 +1,18 @@
+[package]
+name = "yuai-target-gpui"
+version = "0.1.0"
+edition = "2021"
+description = "GPUI (Zed GPU-accelerated Rust UI) target driver and port manifest for Yuai"
+license = "MIT"
+
+[features]
+default = []
+# Enable when compiling inside a GPUI application workspace that supplies the `gpui` crate.
+gpui = ["dep:gpui"]
+
+[dependencies]
+yuai = { path = "../yuai" }
+yuai-source-rust = { path = "../yuai-source-rust" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+gpui = { version = "0.2", optional = true }

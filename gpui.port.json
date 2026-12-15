@@ -1,0 +1,36 @@
+{
+  "name": "gpui",
+  "form": "desktop",
+  "capabilities": ["hover", "pointer", "rich_layout", "gpu", "native_tooltips", "keybindings"],
+  "primitives": [
+    "Box", "Column", "Row", "Spacer", "Heading", "Text", "Span", "Code",
+    "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
+    "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
+  ],
+  "widgets": [
+    "VirtualList",
+    "Canvas",
+    "CodeEditor",
+    "SplitPane",
+    "TabBar",
+    "Popover",
+    "CommandPalette",
+    "TimeSeriesChart"
+  ],
+  "styles": [
+    "padding", "margin", "gap", "border", "border-radius", "corner-radius",
+    "color", "background", "font-family", "font-weight", "font-size", "line-height",
+    "text-align", "text-decoration", "white-space", "text-overflow",
+    "display", "flex-direction", "flex-grow", "flex-shrink", "flex-basis",
+    "align-items", "justify-content", "overflow", "width", "height",
+    "min-width", "min-height", "max-width", "max-height",
+    "opacity", "cursor", "box-shadow", "backdrop-blur", "z-index"
+  ],
+  "events": [
+    "click", "double-click", "right-click", "input", "change", "submit",
+    "focus", "blur", "key", "keydown", "keyup", "hover", "wheel", "drag"
+  ],
+  "normalizes": {
+    "corner-radius": "border-radius"
+  }
+}
