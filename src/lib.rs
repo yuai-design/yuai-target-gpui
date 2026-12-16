@@ -8,6 +8,8 @@ pub use yuai_source_rust::{
 #[cfg(feature = "gpui")]
 pub mod gpui_render;
 
+pub mod bridge;
+
 /// Bundled `.port.yuai` direct-binding manifest source.
 pub const PORT_MANIFEST_YUAI: &str = include_str!("../gpui.port.yuai");
 

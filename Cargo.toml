@@ -12,6 +12,7 @@ gpui = ["dep:gpui"]
 
 [dependencies]
 yuai = { path = "../yuai" }
+yuai-bridge = { path = "../yuai-bridge" }
 yuai-source-rust = { path = "../yuai-source-rust" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
