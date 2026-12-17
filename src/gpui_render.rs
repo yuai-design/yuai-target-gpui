@@ -74,14 +74,7 @@ impl YuaiGpuiView {
                     "ScrollView" | "VirtualList" => el = el.flex().flex_col().overflow_y_scroll(),
                     "Spacer" => el = el.flex_grow(),
                     "Button" => {
-                        el = el
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .px(px(12.0))
-                            .py(px(6.0))
-                            .rounded(px(6.0))
-                            .cursor_pointer();
+                        el = el.flex();
                     }
                     "Layer" => {
                         el = el.absolute();
@@ -113,12 +106,10 @@ impl YuaiGpuiView {
                 }
 
                 if has_click {
-                    el = el
-                        .cursor_pointer()
-                        .on_click(cx.listener(move |view, _ev, _win, cx| {
-                            view.driver.click(node_id);
-                            cx.notify();
-                        }));
+                    el = el.on_click(cx.listener(move |view, _ev, _win, cx| {
+                        view.driver.click(node_id);
+                        cx.notify();
+                    }));
                 }
 
                 for child in children {
