@@ -33,6 +33,8 @@ pub fn default_target(scheme: impl Into<String>, width: u32) -> Target {
             "keybindings".into(),
         ],
         packs: Vec::new(),
+        version: Some("0.2".into()),
+        pack_versions: BTreeMap::new(),
     }
 }
 
