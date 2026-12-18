@@ -70,18 +70,23 @@ impl YuaiGpuiView {
 
                 match tag.as_str() {
                     "Row" => el = el.flex().flex_row(),
-                    "Column" | "List" | "Form" => el = el.flex().flex_col(),
+                    "Column" | "List" | "Form" | "div" | "surface" | "list" | "uniform_list" => {
+                        el = el.flex().flex_col();
+                    }
                     "ScrollView" | "VirtualList" => el = el.flex().flex_col().overflow_y_scroll(),
                     "Spacer" => el = el.flex_grow(),
                     "Button" => {
                         el = el.flex();
                     }
-                    "Layer" => {
+                    "text" | "styled_text" => {}
+                    "img" | "svg" | "canvas" => {}
+                    "empty" => return div().into_any_element(),
+                    "Layer" | "anchored" | "deferred" => {
                         el = el.absolute();
-                        if let Some(x) = attrs.get("x").and_then(|v| parse_px(v)) {
+                        if let Some(x) = attrs.get("x").or_else(|| attrs.get("position-x")).and_then(|v| parse_px(v)) {
                             el = el.left(px(x));
                         }
-                        if let Some(y) = attrs.get("y").and_then(|v| parse_px(v)) {
+                        if let Some(y) = attrs.get("y").or_else(|| attrs.get("position-y")).and_then(|v| parse_px(v)) {
                             el = el.top(px(y));
                         }
                     }
