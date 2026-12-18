@@ -1,7 +1,7 @@
 // GPUI (Zed GPU-accelerated Rust UI) direct-binding target manifest for Yuai.
 //
 // Exposes ONLY authentic `gpui` core elements, Taffy flexbox/grid + GPUI `Styled`
-// style schemas, GPUI interactive global props/events, and portable `module std`
+// style schemas, GPUI interactive global props/events, and portable `module generic`
 // adapters lowered exclusively to `gpui::*` core elements.
 
 port gpui {
@@ -268,7 +268,7 @@ port gpui {
   }
 }
 
-module std {
+module generic {
   component Box {
     style root {
       display: flex;

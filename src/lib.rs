@@ -322,26 +322,28 @@ mod tests {
         assert!(port.widgets.contains("uniform_list"));
         assert!(port.widgets.contains("anchored"));
         assert!(!port.widgets.contains("CommandPalette"));
-        let std_bundle = loaded.bundle.as_ref().expect("embedded std adapter bundle");
+        let generic_bundle = loaded.bundle.as_ref().expect("embedded generic adapter bundle");
         for name in [
-            "std::Box",
-            "std::Column",
-            "std::Row",
-            "std::Text",
-            "std::Heading",
-            "std::Button",
-            "std::Image",
-            "std::ScrollView",
-            "std::Dialog",
+            "generic::Box",
+            "generic::Column",
+            "generic::Row",
+            "generic::Text",
+            "generic::Heading",
+            "generic::Button",
+            "generic::Image",
+            "generic::ScrollView",
+            "generic::Dialog",
         ] {
             assert!(
-                std_bundle.components.iter().any(|c| c.name == name),
-                "missing std adapter {}",
+                generic_bundle.components.iter().any(|c| c.name == name),
+                "missing generic adapter {}",
                 name
             );
         }
 
         let src = r##"
+use generic.*
+
 theme {
   surface: "#ffffff"
   accent: "#0ea5e9"
